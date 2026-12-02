@@ -298,7 +298,23 @@
   }
   .field textarea{min-height:64px;resize:vertical;line-height:1.5}
   .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:#D9B7A8}
-  .two{display:grid;grid-template-columns:104px 1fr;gap:8px}
+  .two{display:grid;grid-template-columns:116px 1fr;gap:8px}
+  .tfield{position:relative}
+  .tfield input{padding-right:40px;font-variant-numeric:tabular-nums}
+  .tfield input.bad{border-color:#E3A08E;background:#FFF7F4}
+  .tpick{
+    position:absolute;right:5px;top:5px;bottom:5px;width:30px;border-radius:9px;
+    background:#F4EEE6;border:0;padding:0;display:flex;align-items:center;justify-content:center;
+    color:#7A6E60;pointer-events:none;
+  }
+  .tpick svg{width:16px;height:16px}
+  .field input.tnative{
+    position:absolute;right:5px;top:5px;bottom:5px;width:30px;height:auto;margin:0;
+    padding:0;border:0;border-radius:9px;background:transparent;box-shadow:none;
+    opacity:0.01;appearance:none;-webkit-appearance:none;cursor:pointer;
+  }
+  .thint{font-size:10px;font-weight:700;color:var(--sub);margin-top:4px;line-height:1.35;min-height:13px;letter-spacing:-0.01em}
+  .thint.bad{color:#C0462F}
   .sheet-actions{display:flex;gap:8px;margin-top:14px}
   .sheet-actions .danger{
     flex:0 0 auto;padding:12px 16px;border-radius:12px;
@@ -742,7 +758,7 @@
   "use strict";
 
   const STORE_KEY = "oktrip.v1";
-  const SCHEMA_V = 6;         // v6: 2일차를 14시 교토 출발 → 구로몬·신사이바시 → 18시 리버크루즈 → 저녁 → 20시 이후 가챠로 재구성 (v5 = 2일차 후시미·신사이바시 치이카와, 4일차 우메다 치이카와)
+  const SCHEMA_V = 7;         // v7: 저장된 시간("1300"·"930")을 "13:00"·"09:30"으로 맞추고 시각 순으로 늘어놓는다 (v6 = 2일차 14시 교토 출발 재구성, v5 = 치이카와·가챠 추가)
   const FX_DEFAULT = 844.8;   // 100엔당 원화 (2026-11-26 매매기준율)
   const TRIP_START = new Date(2026, 11, 13); // 2026-12-13
   const TRIP_END   = new Date(2026, 11, 17); // 2026-12-17
@@ -1038,7 +1054,7 @@
   const fmtNum = n => Number(n).toLocaleString("ko-KR");
 
   /* ── 영업시간 배지 ── */
-  const toMin = t => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(t || "").trim()); return m ? (+m[1]) * 60 + (+m[2]) : null; };
+  const toMin = t => { const n = normTime(t); if (!n.ok || !n.value) return null; const p = n.value.split(":"); return (+p[0]) * 60 + (+p[1]); };
 
   function weekdayOf(dayId){
     const d = DAYS.find(x => x.id === dayId);
@@ -1200,7 +1216,42 @@
     map: "HEP FIVE 観覧車"
   };
 
-  const timeOrd = t => { const m = /^(\d{1,2}):(\d{2})/.exec(String(t || "").trim()); return m ? (+m[1]) * 60 + (+m[2]) : 99999; };
+  /* ── 시간 입력 — 아이폰 숫자 키패드로 "1300"·"930"만 쳐도 13:00·09:30으로 맞춘다 ──
+     "13:00"·"9:5"·"："(전각)·전각숫자도 받는다. 빈 값은 ok(시간 없음), 25:00·13:70은 거부. */
+  function normTime(raw){
+    let s = String(raw == null ? "" : raw).trim();
+    if (!s) return {ok:true, value:""};
+    s = s.replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0))
+         .replace(/[：]/g, ":")
+         .replace(/[^0-9:]/g, "");
+    let hh, mm;
+    if (s.indexOf(":") >= 0){
+      const p = s.split(":");
+      if (p.length !== 2 || !/^\d{1,2}$/.test(p[0]) || !/^\d{0,2}$/.test(p[1])) return {ok:false, value:""};
+      hh = p[0]; mm = p[1] === "" ? "00" : p[1];
+    } else {
+      if (!/^\d{1,4}$/.test(s)) return {ok:false, value:""};
+      if (s.length <= 2){ hh = s; mm = "00"; }              // "9" → 09:00, "13" → 13:00
+      else if (s.length === 3){ hh = s.slice(0, 1); mm = s.slice(1); }   // "930" → 09:30
+      else { hh = s.slice(0, 2); mm = s.slice(2); }          // "1300" → 13:00
+    }
+    const H = parseInt(hh, 10), M = parseInt(mm, 10);
+    if (!(H >= 0 && H <= 23) || !(M >= 0 && M <= 59)) return {ok:false, value:""};
+    return {ok:true, value: ("0" + H).slice(-2) + ":" + ("0" + M).slice(-2)};
+  }
+  // 화면에 보여 줄 시각 — 저장된 "1300"도 "13:00"으로 보이게
+  function timeText(t){
+    const n = normTime(t);
+    if (n.ok) return n.value;
+    const m = /^(\d{1,2}):(\d{2})/.exec(String(t == null ? "" : t).trim());   // "12:00~13:00" 같은 값은 앞 시각만
+    return m ? ("0" + m[1]).slice(-2) + ":" + m[2] : String(t == null ? "" : t).trim();
+  }
+  const timeOrd = t => {
+    const n = normTime(t);
+    if (n.ok && n.value){ const p = n.value.split(":"); return (+p[0]) * 60 + (+p[1]); }
+    const m = /^(\d{1,2}):(\d{2})/.exec(String(t || "").trim());
+    return m ? (+m[1]) * 60 + (+m[2]) : 99999;
+  };
   const DAY_ORD = {d1:1, d2:2, d3:3, d4:4, d5:5};
 
   function addShinsekaiTo(dayId, s){
@@ -1432,6 +1483,32 @@
     return changed;
   }
 
+  /* ── v7 : 콜론 없이 저장된 시간을 정리한다.
+     아이폰 숫자 키패드로 "1300"처럼 들어간 값도 "13:00"으로 보이게 하고, 그날 안을 시각 순으로 다시 늘어놓는다.
+     시간이 없는 항목은 뒤로 가고, 같은 시각은 원래 순서를 지킨다. 완료・메모・경비는 그대로. ── */
+  function normalizeTimesV7(s){
+    let changed = false;
+    (s.items || []).forEach(it => {
+      if (!it || typeof it.time !== "string") return;
+      const n = normTime(it.time);
+      if (n.ok && n.value !== it.time){ it.time = n.value; changed = true; }
+    });
+    const dayIds = ["d1", "d2", "d3", "d4", "d5"];
+    dayIds.forEach(dayId => {
+      const slots = [], rows = [];
+      (s.items || []).forEach((it, i) => {
+        if (it && it.day === dayId){ slots.push(i); rows.push(it); }
+      });
+      if (rows.length < 2) return;
+      const sorted = rows.slice().sort((a, b) => timeOrd(a.time) - timeOrd(b.time));
+      if (sorted.some((it, k) => it !== rows[k])){
+        slots.forEach((pos, k) => { s.items[pos] = sorted[k]; });
+        changed = true;
+      }
+    });
+    return changed;
+  }
+
   function migrate(s){
     const v = Number(s.v) || 1;
     if (v >= SCHEMA_V) return false;
@@ -1462,6 +1539,7 @@
     });
     if (v < 5) addV5Items(s);
     if (v < 6) applyV6Day2(s);
+    if (v < 7) normalizeTimesV7(s);
     s.v = SCHEMA_V;
     return true;
   }
@@ -1540,7 +1618,7 @@
           + '</button>'
           + '<div class="body">'
             + '<div class="meta">'
-              + (it.time ? '<span class="time">' + esc(it.time) + '</span>' : '')
+              + (it.time ? '<span class="time">' + esc(timeText(it.time)) + '</span>' : '')
               + '<span class="tag ' + esc(it.type || "spot") + '">' + (TYPES[it.type] || "일정") + '</span>'
             + '</div>'
             + '<h3 class="title">' + esc(it.title) + '</h3>'
@@ -1750,7 +1828,7 @@
     const gHref = q ? mapUrl(q) : "https://www.google.com/maps/search/?api=1&query=" + stop.ll[0] + "," + stop.ll[1];
     const more = stop.items.length > 1
       ? '<ul class="pi-items">' + stop.items.map(it => '<li>'
-          + '<span>' + (it.time ? esc(it.time) : "·") + '</span>' + esc(it.title) + '</li>').join("") + '</ul>'
+          + '<span>' + (it.time ? esc(timeText(it.time)) : "·") + '</span>' + esc(it.title) + '</li>').join("") + '</ul>'
       : "";
     // 이전 핀 → 이 핀 대중교통 길찾기 (첫 핀은 숨김)
     const prev = i > 0 ? pinView[i - 1] : null;
@@ -1770,7 +1848,7 @@
       + '</div>'
       + '<div class="pi-meta">'
         + '<span class="tag ' + esc(head.type || "spot") + '">' + (TYPES[head.type] || "일정") + '</span>'
-        + (head.time ? '<span class="pi-time">' + esc(head.time) + '</span>' : '')
+        + (head.time ? '<span class="pi-time">' + esc(timeText(head.time)) + '</span>' : '')
         + '<span class="pi-day">' + day.n + '일차 · ' + day.date + ' (' + day.wd + ')</span>'
       + '</div>'
       + (head.note ? '<p class="pi-note">' + esc(head.note) + '</p>' : '')
@@ -2179,7 +2257,14 @@
     openSheet(
       '<h2>' + (it ? "일정 수정" : "일정 추가") + '</h2>'
       + '<div class="two">'
-        + '<div class="field"><label>시간</label><input id="fTime" type="text" inputmode="numeric" placeholder="10:00" value="' + esc(it ? it.time : "") + '"></div>'
+        + '<div class="field"><label>시간</label>'
+          + '<div class="tfield">'
+            + '<input id="fTime" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" placeholder="1300" aria-label="시간 (예: 1300)" value="' + esc(timeText(it ? it.time : "")) + '">'
+            + '<button type="button" class="tpick" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2"/></svg></button>'
+            + '<input id="fTimeNative" type="time" class="tnative" aria-label="시간 고르기" value="' + esc(timeText(it ? it.time : "")) + '">'
+          + '</div>'
+          + '<div class="thint" id="fTimeHint"></div>'
+        + '</div>'
         + '<div class="field"><label>분류</label><select id="fType">' + typeOpts + '</select></div>'
       + '</div>'
       + '<div class="field"><label>제목</label><input id="fTitle" type="text" placeholder="예: 저녁 야키토리" value="' + esc(it ? it.title : "") + '"></div>'
@@ -2192,15 +2277,65 @@
         + '<button class="primary grow" id="fSave">' + (it ? "저장" : "추가하기") + '</button>'
       + '</div>'
     );
+    wireTimeField();
     setTimeout(() => { const t = $("#fTitle"); if (t && !it) t.focus(); }, 280);
+  }
+
+  /* 시간 입력 칸 — 숫자만 처도 "13:00"으로 보여 주고, 옆 시계 버튼은 아이폰 시간 피커를 연다.
+     (피커는 칸 위에 엎힌 투명한 <input type="time"> 이라, 아이폰에서 누르면 그대로 휠이 뜬다) */
+  function wireTimeField(){
+    const inp = $("#fTime"), nat = $("#fTimeNative"), hint = $("#fTimeHint");
+    if (!inp || !hint) return;
+    const showHint = () => {
+      const raw = inp.value.trim();
+      const n = normTime(raw);
+      const bad = raw && !n.ok;
+      hint.classList.toggle("bad", !!bad);
+      inp.classList.toggle("bad", !!bad);
+      if (!raw) hint.textContent = "";
+      else if (bad) hint.textContent = "13:00처럼 입력";
+      else hint.textContent = n.value === raw ? "" : "→ " + n.value;
+    };
+    const apply = commit => {
+      const raw = inp.value.trim();
+      const n = normTime(raw);
+      const plain = /^\d{3,4}$/.test(raw);          // 숫자만 친 경우
+      if (n.ok && n.value && (commit || (plain && raw.length === 4))) inp.value = n.value;
+      if (n.ok && n.value && nat) nat.value = n.value;
+      showHint();
+    };
+    inp.addEventListener("input", () => apply(false));
+    inp.addEventListener("focusout", () => apply(true));
+    inp.addEventListener("blur", () => apply(true));
+    if (nat){
+      const fromPicker = () => { if (!nat.value) return; inp.value = timeText(nat.value); showHint(); };
+      nat.addEventListener("change", fromPicker);
+      nat.addEventListener("input", fromPicker);
+    }
+    showHint();
+  }
+
+  // 같은 날 항목을 시각 순으로 다시 늘어놓는다 (시간 없는 항목은 뒤로, 같은 시각은 원래 순서 유지)
+  function sortDayByTime(dayId){
+    const slots = [], rows = [];
+    state.items.forEach((it, i) => { if (it && it.day === dayId){ slots.push(i); rows.push(it); } });
+    if (rows.length < 2) return;
+    const sorted = rows.slice().sort((a, b) => timeOrd(a.time) - timeOrd(b.time));
+    slots.forEach((pos, k) => { state.items[pos] = sorted[k]; });
   }
 
   function saveItemSheet(){
     const e = ui.editing; if (!e) return;
     const title = ($("#fTitle").value || "").trim();
     if (!title){ toast("제목을 입력해 주세요"); $("#fTitle").focus(); return; }
+    const tNorm = normTime(($("#fTime") || {}).value || "");
+    if (!tNorm.ok){
+      toast("시간은 1300이나 13:00처럼 입력해 주세요");
+      const f = $("#fTime"); if (f) f.focus();
+      return;
+    }
     const data = {
-      time: ($("#fTime").value || "").trim(),
+      time: tNorm.value,
       type: $("#fType").value,
       title: title,
       place: ($("#fPlace").value || "").trim(),
@@ -2226,6 +2361,7 @@
       state.items.push(item);
       toast("일정을 추가했어요");
     }
+    sortDayByTime(e.day);
     save();
     closeSheet();
     renderTimeline();
