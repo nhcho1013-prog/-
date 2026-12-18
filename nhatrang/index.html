@@ -1,0 +1,2335 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>나트랑 · 깜란 여행</title>
+<meta name="description" content="2027.02.01 – 02.05 나트랑·깜란 4박 5일 가족 여행 일정">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FBF6EF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="나트랑·깜란">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-180.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232C3654'/%3E%3Ccircle cx='40' cy='22' r='10' fill='%23E05B45'/%3E%3Cpath d='M8 50c6-5 12-5 18 0s12 5 18 0 12-5 12 0v6H8z' fill='%23FBF6EF'/%3E%3Cpath d='M27 48c0-12 3-22 9-28' stroke='%233E7C6B' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M30 30c-6-1-10-5-11-10 6 0 10 3 12 8M32 34c6-2 10-6 11-11-6 1-10 4-12 9M29 24c1-5 4-8 8-10' stroke='%233E7C6B' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  :root{
+    --bg:#FBF6EF;
+    --card:#FFFFFF;
+    --ink:#1E2430;
+    --sub:#847F78;
+    --line:#EEE3D6;
+    --accent:#E05B45;
+    --accent-soft:#FDECE7;
+    --indigo:#2C3654;
+    --indigo-soft:#EDEFF6;
+    --mint:#3E7C6B;
+    --mint-soft:#E8F2EE;
+    --amber:#B4762A;
+    --amber-soft:#FBF0DE;
+    --gray-soft:#F1EDE7;
+    --r:18px;
+    --shadow:0 1px 2px rgba(56,40,24,.04), 0 8px 24px rgba(56,40,24,.05);
+    --tab-h:60px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(120% 60% at 100% 0%, #FDEFE6 0%, rgba(253,239,230,0) 55%),
+      radial-gradient(100% 50% at 0% 100%, #EEF1F8 0%, rgba(238,241,248,0) 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    font-size:15px;
+    line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+    letter-spacing:-0.01em;
+  }
+  h1,h2,h3,h4,p{margin:0}
+  button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+  a{color:inherit;text-decoration:none}
+  .hidden{display:none !important}
+
+  /* ── app header ── */
+  .appbar{
+    position:sticky;top:0;z-index:40;
+    padding:calc(env(safe-area-inset-top, 0px) + 12px) 18px 12px;
+    background:linear-gradient(180deg, rgba(251,246,239,.97) 60%, rgba(251,246,239,.86) 100%);
+    backdrop-filter:saturate(160%) blur(14px);
+    -webkit-backdrop-filter:saturate(160%) blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar-top{display:flex;align-items:flex-start;gap:10px}
+  .brand{flex:1;min-width:0}
+  .brand h1{font-size:19px;font-weight:800;letter-spacing:-0.03em}
+  .brand .sub{margin-top:2px;font-size:12.5px;color:var(--sub);font-weight:600;letter-spacing:0}
+  .bar-right{display:flex;align-items:center;gap:8px;padding-top:1px}
+  .dday{
+    display:inline-flex;align-items:center;
+    height:26px;padding:0 10px;border-radius:999px;
+    background:var(--accent);color:#fff;
+    font-size:12px;font-weight:800;letter-spacing:0.01em;
+    box-shadow:0 4px 10px rgba(224,91,69,.28);
+    white-space:nowrap;
+  }
+  .dday.ongoing{background:var(--indigo);box-shadow:0 4px 10px rgba(44,54,84,.25)}
+  .icon-btn{
+    width:32px;height:32px;border-radius:50%;
+    display:grid;place-items:center;
+    background:#fff;border:1px solid var(--line);color:#5B564F;
+  }
+  .icon-btn svg{width:18px;height:18px}
+  .progress{display:flex;align-items:center;gap:10px;margin-top:11px}
+  .progress-track{flex:1;height:5px;border-radius:999px;background:#EFE6DA;overflow:hidden}
+  .progress-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#E9A08E,#E05B45);transition:width .35s ease}
+  .progress-text{font-size:11.5px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  main{padding-bottom:calc(var(--tab-h) + env(safe-area-inset-bottom, 0px) + 26px)}
+
+  /* ── day pills ── */
+  .daybar{
+    display:flex;gap:6px;
+    overflow-x:auto;scrollbar-width:none;
+    padding:14px 14px 4px;
+    -webkit-overflow-scrolling:touch;
+  }
+  .daybar::-webkit-scrollbar{display:none}
+  .pill{
+    flex:1 1 0;min-width:0;
+    display:flex;flex-direction:column;align-items:center;gap:1px;
+    padding:8px 3px 7px;border-radius:13px;
+    background:rgba(255,255,255,.72);border:1px solid var(--line);
+    color:#6B665F;
+    transition:transform .12s ease, background .18s ease, color .18s ease;
+  }
+  .pill:active{transform:scale(.96)}
+  .pill b{font-size:12.5px;font-weight:800;letter-spacing:-0.03em;white-space:nowrap}
+  .pill span{font-size:9.5px;font-weight:700;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
+  .pill.on{background:var(--indigo);border-color:var(--indigo);color:#fff;box-shadow:0 6px 16px rgba(44,54,84,.22)}
+  .pill.on span{color:rgba(255,255,255,.72)}
+  .pill.all-done::after{content:"✓";font-size:9px;color:var(--mint);margin-top:-2px}
+  .pill.on.all-done::after{color:#9FE0CB}
+
+  .dayhead{padding:14px 18px 4px}
+  .dayhead .row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .dayhead h2{font-size:20px;font-weight:800;letter-spacing:-0.03em}
+  .dayhead h2 em{font-style:normal;color:var(--accent);font-size:13px;font-weight:800;margin-left:6px;vertical-align:2px}
+  .dayhead .tagline{font-size:12.5px;color:var(--sub);font-weight:600;margin-top:3px}
+  .dayhead .count{font-size:12px;font-weight:700;color:var(--sub);white-space:nowrap}
+
+  /* ── timeline ── */
+  .list{padding:8px 14px 0;display:flex;flex-direction:column;gap:9px}
+  .item{
+    position:relative;
+    display:grid;grid-template-columns:34px 1fr 26px;
+    gap:10px;align-items:start;
+    padding:13px 12px 12px 12px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--r);
+    box-shadow:var(--shadow);
+    transition:transform .12s ease, opacity .2s ease;
+  }
+  .item:active{transform:scale(.994)}
+  .check{
+    width:26px;height:26px;margin-top:1px;
+    border-radius:50%;border:1.8px solid #DCD2C5;background:#fff;
+    display:grid;place-items:center;color:transparent;
+    transition:all .16s ease;
+  }
+  .check svg{width:14px;height:14px}
+  .item.done .check{background:var(--mint);border-color:var(--mint);color:#fff}
+  .item.done .title{color:#9C968E;text-decoration:line-through;text-decoration-thickness:1px}
+  .item.done{background:#FCFAF6}
+  .body{min-width:0}
+  .meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+  .time{font-size:12px;font-weight:800;color:var(--indigo);font-variant-numeric:tabular-nums}
+  .tag{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px;letter-spacing:-0.01em}
+  .tag.food{background:var(--accent-soft);color:#C0462F}
+  .tag.stay{background:var(--indigo-soft);color:#39456A}
+  .tag.spot{background:var(--mint-soft);color:#2F6A5A}
+  .tag.shop{background:var(--amber-soft);color:#96601B}
+  .tag.spa{background:#F3EAF8;color:#6E3F86}
+  .tag.move{background:var(--gray-soft);color:#6C665E}
+  .title{font-size:15.5px;font-weight:750;letter-spacing:-0.025em;line-height:1.32}
+  .place{margin-top:3px;font-size:12.5px;color:#5F5A53;font-weight:600}
+  .note{margin-top:5px;font-size:12px;color:#8B857C;line-height:1.42}
+  .mapbtn{
+    display:inline-flex;align-items:center;gap:5px;
+    margin-top:9px;padding:6px 11px 6px 9px;border-radius:999px;
+    background:#F3F5FA;border:1px solid #E3E7F1;color:#39456A;
+    font-size:11.5px;font-weight:800;
+  }
+  .mapbtn:active{background:#E8ECF6}
+  .mapbtn svg{width:13px;height:13px}
+  .more{
+    width:26px;height:26px;border-radius:8px;color:#B4AEA5;
+    display:grid;place-items:center;font-size:16px;line-height:1;letter-spacing:1px;
+  }
+  .more:active{background:#F4F0EA}
+
+  .addbtn{
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    width:calc(100% - 28px);margin:12px 14px 0;
+    padding:13px;border-radius:15px;
+    border:1.5px dashed #DFD3C3;background:rgba(255,255,255,.5);
+    color:#8A8379;font-size:13.5px;font-weight:800;
+  }
+  .addbtn:active{background:#fff}
+  .hint{padding:14px 22px 8px;font-size:11.5px;color:#A39C92;text-align:center;line-height:1.5}
+
+  /* ── places ── */
+  .section{padding:18px 16px 0}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;padding:0 2px 9px}
+  .section-head h2{font-size:16px;font-weight:800;letter-spacing:-0.025em}
+  .section-head span{font-size:11.5px;font-weight:700;color:var(--sub)}
+  .pcard{
+    display:block;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+    box-shadow:var(--shadow);padding:13px 13px 12px;margin-bottom:9px;
+    transition:transform .12s ease, background .16s ease;
+  }
+  .pcard:active{transform:scale(.994);background:#FDFAF6}
+  .pcard .top{display:flex;align-items:flex-start;gap:9px}
+  .pcard .dot{width:8px;height:8px;border-radius:50%;margin-top:7px;flex:0 0 auto}
+  .pcard h3{font-size:15px;font-weight:800;letter-spacing:-0.025em;flex:1;min-width:0}
+  .pcard .ja{font-size:12px;color:#6F6A63;font-weight:600;margin-top:2px}
+  .pcard .area{font-size:11.5px;color:#9A938A;margin-top:1px}
+  .pcard .pnote{font-size:11.5px;color:#8B857C;margin-top:7px;padding-top:7px;border-top:1px dashed #EFE6DA;line-height:1.45}
+
+  /* ── checklist ── */
+  .cl-group{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden}
+  .cl-group h3{font-size:12px;font-weight:800;color:var(--sub);letter-spacing:0.02em;padding:13px 14px 7px}
+  .cl-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-top:1px solid #F6F0E8}
+  .cl-item:first-of-type{border-top:0}
+  .cl-item .check{width:23px;height:23px}
+  .cl-item .check svg{width:12px;height:12px}
+  .cl-item.done .check{background:var(--mint);border-color:var(--mint);color:#fff}
+  .cl-item.done .cl-text{color:#A8A29A;text-decoration:line-through}
+  .cl-text{flex:1;font-size:14px;font-weight:650;letter-spacing:-0.02em;line-height:1.35}
+  .del{width:26px;height:26px;border-radius:8px;color:#C9C1B7;display:grid;place-items:center;font-size:15px}
+  .del:active{background:#F5F1EB;color:#A85A48}
+  .cl-add{display:flex;gap:8px;padding:10px 12px;border-top:1px solid #F6F0E8;background:#FDFBF7}
+  .cl-add input{flex:1;min-width:0;border:1px solid #E9DFD2;background:#fff;border-radius:10px;padding:9px 11px;font-size:13px;font-family:inherit;color:var(--ink)}
+  .cl-add input:focus{outline:none;border-color:#D9B7A8}
+  .cl-add button{width:38px;border-radius:10px;background:var(--indigo);color:#fff;font-size:18px;font-weight:700;display:grid;place-items:center}
+
+  /* ── money / memo ── */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:14px;margin-bottom:12px}
+  .panel h3{font-size:13.5px;font-weight:800;letter-spacing:-0.02em;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+  .panel h3 span{font-size:11px;font-weight:700;color:var(--sub)}
+  .totals{display:flex;gap:8px;margin-bottom:12px}
+  .total-box{flex:1;background:#FCF8F1;border:1px solid #F0E6D8;border-radius:13px;padding:10px 11px}
+  .total-box small{font-size:10.5px;font-weight:800;color:var(--sub);letter-spacing:0.02em}
+  .total-box b{display:block;font-size:17px;font-weight:800;letter-spacing:-0.03em;margin-top:2px;font-variant-numeric:tabular-nums}
+  .exp-form{display:grid;grid-template-columns:1fr 100px;gap:7px}
+  .exp-form input,.exp-form select,.memo{
+    width:100%;border:1px solid #E9DFD2;background:#fff;border-radius:11px;
+    padding:10px 11px;font-size:14px;font-family:inherit;color:var(--ink);
+  }
+  .exp-form input:focus,.exp-form select:focus,.memo:focus{outline:none;border-color:#D9B7A8}
+  .exp-form .wide{grid-column:1 / -1}
+  .exp-form select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#A79F94 50%),linear-gradient(135deg,#A79F94 50%,transparent 50%);background-position:calc(100% - 15px) 18px,calc(100% - 10px) 18px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:26px}
+  .primary{
+    background:var(--accent);color:#fff;border-radius:12px;
+    padding:11px 16px;font-size:14px;font-weight:800;
+    box-shadow:0 6px 16px rgba(224,91,69,.25);
+  }
+  .primary:active{transform:translateY(1px)}
+  .exp-add{grid-column:1 / -1}
+  .exp-list{margin-top:12px;display:flex;flex-direction:column}
+  .exp-row{display:flex;align-items:center;gap:10px;padding:9px 2px;border-top:1px solid #F5EFE7}
+  .exp-row .cat{font-size:10.5px;font-weight:800;color:#8A8379;background:var(--gray-soft);padding:2px 7px;border-radius:6px;flex:0 0 auto}
+  .exp-row .txt{flex:1;min-width:0;font-size:13.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .exp-row .amt{font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
+  .empty{font-size:12.5px;color:#A9A29A;text-align:center;padding:14px 0 6px}
+  .memo{min-height:120px;resize:vertical;line-height:1.55;font-size:13.5px}
+  .saved{font-size:11px;font-weight:700;color:var(--mint)}
+
+  /* ── tab bar ── */
+  .tabbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:45;
+    display:grid;grid-template-columns:repeat(5,1fr);
+    padding-bottom:env(safe-area-inset-bottom, 0px);
+    background:rgba(255,253,250,.94);
+    backdrop-filter:saturate(180%) blur(18px);
+    -webkit-backdrop-filter:saturate(180%) blur(18px);
+    border-top:1px solid var(--line);
+  }
+  .tab{
+    height:var(--tab-h);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    color:#A49D93;font-size:10px;font-weight:800;letter-spacing:-0.02em;
+    transition:color .15s ease;
+  }
+  .tab svg{width:21px;height:21px}
+  .tab.on{color:var(--accent)}
+  .tab.on svg{stroke-width:2}
+
+  /* ── sheet ── */
+  .backdrop{
+    position:fixed;inset:0;z-index:60;
+    background:rgba(30,26,22,.34);
+    backdrop-filter:blur(2px);
+    opacity:0;transition:opacity .22s ease;
+  }
+  .backdrop.show{opacity:1}
+  .sheet{
+    position:fixed;left:0;right:0;bottom:0;z-index:61;
+    background:#FFFDF9;
+    border-radius:22px 22px 0 0;
+    padding:10px 18px calc(18px + env(safe-area-inset-bottom, 0px));
+    box-shadow:0 -12px 40px rgba(50,38,24,.16);
+    transform:translateY(102%);
+    transition:transform .26s cubic-bezier(.32,.72,0,1);
+    max-height:88vh;overflow-y:auto;
+  }
+  .sheet.show{transform:translateY(0)}
+  .handle{width:38px;height:4px;border-radius:99px;background:#E4D9CB;margin:0 auto 12px}
+  .sheet h2{font-size:17px;font-weight:800;letter-spacing:-0.03em;margin-bottom:12px}
+  .field{margin-bottom:10px}
+  .field label{display:block;font-size:11.5px;font-weight:800;color:var(--sub);margin-bottom:5px;letter-spacing:0.01em}
+  .field input,.field textarea,.field select{
+    width:100%;border:1px solid #E9DFD2;background:#fff;border-radius:12px;
+    padding:11px 12px;font-size:15px;font-family:inherit;color:var(--ink);
+  }
+  .field textarea{min-height:64px;resize:vertical;line-height:1.5}
+  .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:#D9B7A8}
+  .two{display:grid;grid-template-columns:116px 1fr;gap:8px}
+  .tfield{position:relative}
+  .tfield input{padding-right:40px;font-variant-numeric:tabular-nums}
+  .tfield input.bad{border-color:#E3A08E;background:#FFF7F4}
+  .tpick{
+    position:absolute;right:5px;top:5px;bottom:5px;width:30px;border-radius:9px;
+    background:#F4EEE6;border:0;padding:0;display:flex;align-items:center;justify-content:center;
+    color:#7A6E60;pointer-events:none;
+  }
+  .tpick svg{width:16px;height:16px}
+  .field input.tnative{
+    position:absolute;right:5px;top:5px;bottom:5px;width:30px;height:auto;margin:0;
+    padding:0;border:0;border-radius:9px;background:transparent;box-shadow:none;
+    opacity:0.01;appearance:none;-webkit-appearance:none;cursor:pointer;
+  }
+  .thint{font-size:10px;font-weight:700;color:var(--sub);margin-top:4px;line-height:1.35;min-height:13px;letter-spacing:-0.01em}
+  .thint.bad{color:#C0462F}
+  .sheet-actions{display:flex;gap:8px;margin-top:14px}
+  .sheet-actions .danger{
+    flex:0 0 auto;padding:12px 16px;border-radius:12px;
+    background:#FBEDE9;color:#C0462F;font-size:14px;font-weight:800;
+  }
+  .sheet-actions .grow{flex:1}
+  .menu-list{display:flex;flex-direction:column;gap:8px}
+  .menu-list button{
+    text-align:left;padding:14px;border-radius:14px;background:#fff;border:1px solid var(--line);
+    font-size:14.5px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:10px;
+  }
+  .menu-list button small{display:block;font-size:11.5px;color:var(--sub);font-weight:600;margin-top:2px}
+  .menu-list button.warn{color:#C0462F}
+  .menu-list button.warn small{color:#C88C7F}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(var(--tab-h) + env(safe-area-inset-bottom, 0px) + 18px);
+    transform:translate(-50%, 12px);z-index:80;
+    background:rgba(35,30,26,.9);color:#fff;
+    padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:700;
+    opacity:0;transition:all .2s ease;pointer-events:none;white-space:nowrap;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ── day route map ── */
+  .mapcard{
+    margin:10px 14px 4px;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;
+  }
+  .maphead{display:flex;align-items:center;gap:9px;width:100%;padding:10px 12px;text-align:left}
+  .maphead .mh-ico{
+    width:27px;height:27px;border-radius:9px;flex:0 0 auto;
+    background:var(--accent-soft);color:#C0462F;display:grid;place-items:center;
+  }
+  .maphead .mh-ico svg{width:15px;height:15px}
+  .maphead .mh-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .maphead .mh-txt b{font-size:13.5px;font-weight:800;letter-spacing:-0.025em}
+  .maphead .mh-txt small{font-size:11px;font-weight:700;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .maphead .chev{font-size:11px;font-weight:800;color:#9A938A;display:inline-flex;align-items:center;gap:2px;flex:0 0 auto}
+  .maphead .chev svg{width:13px;height:13px;transition:transform .22s ease}
+  .mapcard.open .chev svg{transform:rotate(180deg)}
+  .mapchips{display:none;gap:6px;padding:0 12px 8px;overflow-x:auto;scrollbar-width:none}
+  .mapchips::-webkit-scrollbar{display:none}
+  .mapcard.open .mapchips.show{display:flex}
+  .mchip{
+    flex:0 0 auto;padding:5px 10px;border-radius:999px;background:#F5F1EB;border:1px solid #E9E0D4;
+    font-size:11px;font-weight:800;color:#6B665F;white-space:nowrap;letter-spacing:-0.02em;
+  }
+  .mchip.on{background:var(--indigo);border-color:var(--indigo);color:#fff}
+  #mapBox{height:0;overflow:hidden;transition:height .24s cubic-bezier(.32,.72,0,1)}
+  .mapcard.open #mapBox{height:238px}
+  #map{width:100%;height:238px;background:#EFE8DD;isolation:isolate}
+  .mapfoot{display:flex;justify-content:space-between;gap:8px;padding:7px 12px 9px;font-size:10.5px;color:#A39C92;border-top:1px solid #F6F0E8}
+  .leaflet-container{font-family:inherit;background:#EFE8DD}
+  .leaflet-tile{filter:saturate(.82) contrast(.98) brightness(1.02)}
+  .leaflet-control-zoom a{width:26px;height:26px;line-height:24px;font-size:16px;color:#5B564F}
+  .leaflet-control-attribution{font-size:9px !important;background:rgba(255,253,250,.8) !important}
+  .pin{
+    width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;
+    display:grid;place-items:center;font-size:12px;font-weight:800;
+    font-variant-numeric:tabular-nums;border:2px solid #fff;
+    box-shadow:0 3px 8px rgba(60,40,24,.34);
+  }
+  .pin.a{background:var(--indigo)}
+  .pin.z{background:var(--mint)}
+  .leaflet-popup-content{margin:8px 12px 9px;font-size:12px;line-height:1.45}
+  .leaflet-popup-content b{display:block;font-size:12.5px;margin-bottom:3px;letter-spacing:-0.01em}
+  .leaflet-popup-content .pp-row{color:var(--sub);font-size:11.5px}
+  .leaflet-popup-content .pp-time{color:var(--accent);font-weight:800;font-size:11.5px}
+
+  /* ── 지도 핀 정보 카드 (구글맵식 하단 시트) ── */
+  .pin{transition:transform .16s ease, box-shadow .16s ease}
+  .pin.sel{
+    transform:scale(1.22);
+    box-shadow:0 0 0 4px rgba(224,91,69,.26), 0 6px 16px rgba(60,40,24,.42);
+    z-index:999;
+  }
+  .pin.sel.a{box-shadow:0 0 0 4px rgba(44,54,84,.24), 0 6px 16px rgba(60,40,24,.42)}
+  .pin.sel.z{box-shadow:0 0 0 4px rgba(62,124,107,.26), 0 6px 16px rgba(60,40,24,.42)}
+  .pinfo{
+    position:fixed;left:0;right:0;
+    bottom:calc(var(--tab-h) + env(safe-area-inset-bottom, 0px));
+    z-index:47;
+    background:#FFFDF9;
+    border-radius:20px 20px 0 0;
+    border-top:1px solid #F1E6D8;
+    box-shadow:0 -10px 34px rgba(50,38,24,.16);
+    padding:8px 16px 12px;
+    transform:translateY(calc(100% + 16px));
+    transition:transform .28s cubic-bezier(.32,.72,0,1);
+    visibility:hidden;
+    max-height:56vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  }
+  .pinfo.show{transform:translateY(0);visibility:visible}
+  @media (min-width: 560px){
+    .pinfo{
+      left:50%;right:auto;width:100%;max-width:520px;
+      transform:translate(-50%, calc(100% + 16px));
+      border-radius:20px 20px 0 0;
+    }
+    .pinfo.show{transform:translate(-50%, 0)}
+  }
+  .pi-grab{width:36px;height:4px;border-radius:99px;background:#E7DCCE;margin:0 auto 10px}
+  .pi-head{display:flex;align-items:flex-start;gap:9px}
+  .pi-num{
+    width:26px;height:26px;border-radius:50%;flex:0 0 auto;margin-top:1px;
+    background:var(--accent);color:#fff;display:grid;place-items:center;
+    font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;
+    border:2px solid #fff;box-shadow:0 3px 8px rgba(224,91,69,.28);
+  }
+  .pi-num.a{background:var(--indigo);box-shadow:0 3px 8px rgba(44,54,84,.26)}
+  .pi-num.z{background:var(--mint);box-shadow:0 3px 8px rgba(62,124,107,.26)}
+  .pi-titles{flex:1;min-width:0}
+  .pi-titles b{display:block;font-size:15.5px;font-weight:800;letter-spacing:-0.03em;line-height:1.3}
+  .pi-titles small{display:block;margin-top:2px;font-size:12px;color:#77716A;font-weight:650;letter-spacing:-0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pi-titles small.pi-area{margin-top:1px;font-size:11px;color:#9A938A;font-weight:600;white-space:normal;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35}
+  .pi-x{
+    width:28px;height:28px;border-radius:50%;flex:0 0 auto;margin-top:-2px;
+    display:grid;place-items:center;background:#F4EFE8;color:#77716A;
+    font-size:13px;line-height:1;font-weight:700;
+  }
+  .pi-x:active{background:#EAE2D7}
+  .pi-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .pi-time{font-size:12px;font-weight:800;color:var(--indigo);font-variant-numeric:tabular-nums}
+  .pi-day{font-size:10.5px;font-weight:800;color:#8A8379;background:#F4EFE8;padding:2px 7px;border-radius:6px;letter-spacing:-0.01em}
+  .pi-note{
+    margin-top:8px;font-size:12.5px;color:#7C766D;line-height:1.5;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .pi-items{margin:8px 0 0;padding:8px 0 0;border-top:1px dashed #EFE6DA;display:flex;flex-direction:column;gap:4px}
+  .pi-items li{display:flex;gap:8px;list-style:none;font-size:12.5px;color:#5F5A53;font-weight:650;line-height:1.35}
+  .pi-items li span{flex:0 0 auto;min-width:32px;color:var(--indigo);font-weight:800;font-variant-numeric:tabular-nums}
+  .pi-actions{display:flex;align-items:center;gap:7px;margin-top:11px}
+  .pi-nav{
+    width:38px;height:38px;border-radius:12px;flex:0 0 auto;
+    border:1px solid #E9DFD2;background:#fff;color:#5B564F;display:grid;place-items:center;
+  }
+  .pi-nav svg{width:16px;height:16px}
+  .pi-nav:disabled{opacity:.32}
+  .pi-nav:active:not(:disabled){background:#F7F2EA}
+  .pi-map{
+    flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:5px;
+    height:38px;border-radius:12px;background:var(--indigo);color:#fff;
+    font-size:13px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap;
+    box-shadow:0 5px 14px rgba(44,54,84,.22);
+  }
+  .pi-map:active{background:#3A4668}
+  .pi-map svg{width:14px;height:14px;flex:0 0 auto}
+  .pi-see{
+    flex:0 0 auto;height:38px;padding:0 12px;border-radius:12px;
+    background:#FBEDE7;color:#C0462F;font-size:12.5px;font-weight:800;white-space:nowrap;
+  }
+  .pi-see:active{background:#F7E0D9}
+  .pi-dir{
+    display:flex;align-items:center;gap:8px;
+    margin-top:9px;height:40px;padding:0 11px;border-radius:12px;
+    background:var(--mint-soft);border:1px solid #CFE3DA;color:#2F6A5A;
+    font-size:12.5px;font-weight:800;letter-spacing:-0.02em;
+  }
+  .pi-dir:active{background:#DDEDE6}
+  .pi-dir svg{width:16px;height:16px;flex:0 0 auto}
+  .pi-dir span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pi-dir small{flex:0 0 auto;font-size:10px;font-weight:800;color:#4E8474;background:#fff;border-radius:6px;padding:2px 6px}
+
+  /* ── 영업시간 배지 ── */
+  .hr-line{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:7px}
+  .hrs{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px;letter-spacing:-0.01em;white-space:nowrap;line-height:1.5}
+  .hrs.hr-txt{background:var(--gray-soft);color:#5F5A53}
+  .hrs.hr-hol{background:#fff;border:1px solid #EADFD2;color:#8A8379}
+  .hrs.ok{background:var(--mint-soft);color:#2F6A5A}
+  .hrs.soon{background:var(--amber-soft);color:#96601B}
+  .hrs.no{background:var(--accent-soft);color:#C0462F}
+
+  /* ── 환율 계산기 ── */
+  .fx-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  .fx-field{min-width:0}
+  .fx-field label{display:block;font-size:10.5px;font-weight:800;color:var(--sub);margin-bottom:4px}
+  .fx-input{display:flex;align-items:center;gap:4px;border:1px solid #E9DFD2;background:#fff;border-radius:11px;padding:0 10px;height:44px}
+  .fx-input span{font-size:13px;font-weight:800;color:#9A938A}
+  .fx-input input{flex:1;min-width:0;border:0;background:none;font-family:inherit;font-size:17px;font-weight:800;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
+  .fx-input input:focus{outline:none}
+  .fx-input:focus-within{border-color:#D9B7A8}
+  .fx-rate{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:11.5px;font-weight:800;color:var(--sub)}
+  .fx-rate input{width:70px;border:1px solid #E9DFD2;border-radius:8px;padding:5px 7px;font-family:inherit;font-size:16px;font-weight:800;color:var(--ink);text-align:right;background:#fff;font-variant-numeric:tabular-nums}
+  .fx-rate input:focus{outline:none;border-color:#D9B7A8}
+  .fx-rate button{margin-left:auto;font-size:10.5px;font-weight:800;color:#C0462F;background:var(--accent-soft);border-radius:99px;padding:5px 10px}
+  .fx-presets{display:flex;gap:5px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+  .fx-presets::-webkit-scrollbar{display:none}
+  .fx-presets button{flex:0 0 auto;font-size:11px;font-weight:800;color:#5F5A53;background:#F5F1EB;border:1px solid #E9E0D4;border-radius:999px;padding:5px 10px}
+  .fx-presets button:active{background:#EFE8DD}
+  .fx-note{margin-top:9px;font-size:10.5px;color:#A39C92;line-height:1.45}
+
+  /* ── 백업 · 복원 ── */
+  .sub-h{font-size:11.5px;font-weight:800;color:var(--sub);margin:14px 0 6px}
+  .bk-area{width:100%;min-height:92px;border:1px solid #E9DFD2;border-radius:12px;padding:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;line-height:1.45;background:#fff;color:#5F5A53;resize:vertical}
+  .bk-area:focus{outline:none;border-color:#D9B7A8}
+  .bk-actions{display:flex;gap:7px;margin-top:7px}
+  .bk-actions button{flex:1;height:38px;border-radius:11px;background:#F5F1EB;border:1px solid #E9E0D4;font-size:12.5px;font-weight:800;color:#5F5A53}
+  .bk-actions button:active{background:#EFE8DD}
+  .bk-actions button.pri{background:var(--indigo);border-color:var(--indigo);color:#fff}
+  .bk-actions button.warn{background:#FBEDE9;border-color:#F3D3CA;color:#C0462F}
+  .item.flash{background:#FFF8F4;border-color:#F0C4B5;box-shadow:0 0 0 2px rgba(224,91,69,.18), var(--shadow)}
+
+  /* ── recommendations ── */
+  .recbar{display:flex;gap:6px;padding:14px 14px 2px;overflow-x:auto;scrollbar-width:none}
+  .recbar::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;padding:7px 13px;border-radius:999px;
+    background:rgba(255,255,255,.78);border:1px solid var(--line);
+    font-size:12.5px;font-weight:800;color:#6B665F;letter-spacing:-0.02em;
+    white-space:nowrap;
+  }
+  .chip:active{transform:scale(.97)}
+  .chip.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 5px 14px rgba(224,91,69,.26)}
+  .recgroup-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:15px 18px 1px}
+  .recgroup-head h2{font-size:15.5px;font-weight:800;letter-spacing:-0.025em}
+  .recgroup-head h2 em{font-style:normal;color:var(--accent);font-size:12px;font-weight:800;margin-left:5px}
+  .recgroup-head span{font-size:11px;font-weight:700;color:var(--sub);white-space:nowrap}
+  .reccard{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+    box-shadow:var(--shadow);padding:13px 13px 12px;margin:9px 14px 0;
+  }
+  .reccard .rc-top{display:flex;align-items:flex-start;gap:9px}
+  .reccard .rc-num{
+    width:21px;height:21px;border-radius:7px;background:var(--amber-soft);color:#96601B;
+    font-size:11px;font-weight:800;display:grid;place-items:center;flex:0 0 auto;margin-top:1px;
+    font-variant-numeric:tabular-nums;
+  }
+  .reccard h3{font-size:15px;font-weight:800;letter-spacing:-0.025em;flex:1;min-width:0;line-height:1.3}
+  .reccard .rc-area{font-size:11.5px;color:#8B857C;font-weight:600;margin-top:3px}
+  .rc-meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+  .rc-tag{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px;background:var(--gray-soft);color:#6C665E}
+  .rc-tag.slot{background:var(--indigo-soft);color:#39456A}
+  .rc-why{font-size:12.5px;color:#7C766D;line-height:1.5;margin-top:8px}
+  .rc-actions{display:flex;gap:7px;margin-top:11px}
+  .rc-map{
+    display:inline-flex;align-items:center;gap:4px;padding:8px 11px;border-radius:10px;
+    background:#F3F5FA;border:1px solid #E3E7F1;color:#39456A;font-size:11.5px;font-weight:800;
+    flex:0 0 auto;
+  }
+  .rc-map svg{width:12px;height:12px}
+  .rc-add{
+    flex:1;display:flex;align-items:center;justify-content:center;gap:4px;
+    padding:8px 10px;border-radius:10px;background:var(--accent);color:#fff;
+    font-size:12px;font-weight:800;letter-spacing:-0.02em;
+    box-shadow:0 5px 14px rgba(224,91,69,.2);
+  }
+  .rc-add:active{transform:translateY(1px)}
+  .rc-add.added{background:var(--mint-soft);color:#2F6A5A;box-shadow:none}
+  .rec-legend{padding:16px 20px 6px;font-size:11.5px;color:#A39C92;text-align:center;line-height:1.55}
+</style>
+</head>
+<body>
+
+<header class="appbar">
+  <div class="bar-top">
+    <div class="brand">
+      <h1>나트랑 · 깜란 여행</h1>
+      <p class="sub">2027.02.01 – 02.05 · 4박 5일 · 가족 5명</p>
+    </div>
+    <div class="bar-right">
+      <span class="dday" id="dday">D-17</span>
+      <button class="icon-btn" id="btnSettings" aria-label="설정">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <path d="M4 7h9M18.5 7H21M4 17h3M12.5 17H21"/>
+          <circle cx="15.5" cy="7" r="2.2"/><circle cx="9.7" cy="17" r="2.2"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div class="progress">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <span class="progress-text" id="progressText">0 / 0</span>
+  </div>
+</header>
+
+<main>
+  <section id="view-timeline">
+    <div class="daybar" id="daybar"></div>
+    <div class="dayhead" id="dayhead"></div>
+    <div class="mapcard open" id="mapcard">
+      <button class="maphead" id="mapToggle" aria-expanded="true" aria-controls="mapBox">
+        <span class="mh-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.2 3.6 6.4v13.4L9 17.6l6 2.2 5.4-2.2V4.2L15 6.4 9 4.2z"/><path d="M9 4.2v13.4M15 6.4v13.4"/></svg>
+        </span>
+        <span class="mh-txt">
+          <b id="mapTitle">1일차 동선 지도</b>
+          <small id="mapMeta">지도를 불러오는 중…</small>
+        </span>
+        <span class="chev"><span id="mapChev">접기</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg>
+        </span>
+      </button>
+      <div class="mapchips" id="mapChips"></div>
+      <div id="mapBox"><div id="map"></div></div>
+      <div class="mapfoot"><span>번호 순서대로 이동 동선</span><span>핀을 누르면 장소 정보</span></div>
+    </div>
+    <div class="list" id="timelineList"></div>
+    <button class="addbtn" id="addItem">＋ 이 날 일정 추가</button>
+    <p class="hint">시간은 참고용 추천이에요. 카드를 누르면 시간·메모를 고칠 수 있어요.</p>
+  </section>
+
+  <section id="view-places" class="hidden">
+    <div id="placesWrap"></div>
+    <p class="hint">장소를 누르면 구글 지도에서 바로 검색돼요. 숙소 6곳은 기본과 후보를 함께 담았어요.</p>
+  </section>
+
+  <section id="view-recs" class="hidden">
+    <div class="section" style="padding-bottom:0">
+      <div class="section-head"><h2>남는 시간 · 주변 추천</h2><span id="recCount"></span></div>
+    </div>
+    <div class="recbar" id="recbar"></div>
+    <div id="recsWrap"></div>
+    <p class="rec-legend">일정 사이 빈 시간에 맞춘 주변 코스예요.<br>‘일정에 추가’를 누르면 그날 타임라인과 동선 지도에 함께 들어가요.</p>
+  </section>
+
+  <section id="view-check" class="hidden">
+    <div class="section" style="padding-bottom:0">
+      <div class="section-head">
+        <h2>체크리스트</h2>
+        <span id="checkCount">0 / 0</span>
+      </div>
+    </div>
+    <div style="padding:0 16px" id="checkWrap"></div>
+    <p class="hint">출발 전에 하나씩 체크해 두면 마음이 편해요.</p>
+  </section>
+
+  <section id="view-money" class="hidden">
+    <div class="section" style="padding-bottom:0">
+      <div class="section-head"><h2>환율 계산기</h2><span id="fxRateLabel">100동 = 5.17원</span></div>
+    </div>
+    <div style="padding:0 16px">
+      <div class="panel">
+        <div class="fx-row">
+          <div class="fx-field">
+            <label>동화 VND</label>
+            <div class="fx-input"><span>₫</span><input id="fxVnd" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="동화 금액"></div>
+          </div>
+          <div class="fx-field">
+            <label>원화 KRW</label>
+            <div class="fx-input"><span>₩</span><input id="fxKrw" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="원화 금액"></div>
+          </div>
+        </div>
+        <div class="fx-rate">
+          <span>100동 =</span><input id="fxRate" type="text" inputmode="decimal" value="5.17" aria-label="100동당 원화 환율"><span>원</span>
+          <button id="fxReset">기준 환율</button>
+        </div>
+        <div class="fx-presets" id="fxPresets">
+          <button data-fx="10000">₫10,000</button>
+          <button data-fx="30000">₫30,000</button>
+          <button data-fx="50000">₫50,000</button>
+          <button data-fx="100000">₫100,000</button>
+          <button data-fx="500000">₫500,000</button>
+          <button data-fx="1000000">₫1,000,000</button>
+        </div>
+        <p class="fx-note">한국은행 고시 · 2026.12.18 기준 100동 = 5.17원 (시장가 100동 ≈ 5.13~5.16원).<br>환율은 직접 고칠 수 있고, 현찰로 바꿀 땐 수수료가 붙어요.</p>
+      </div>
+    </div>
+    <div class="section" style="padding-bottom:0">
+      <div class="section-head"><h2>여행 메모</h2></div>
+    </div>
+    <div style="padding:0 16px">
+      <div class="panel">
+        <h3>메모 <span class="saved" id="memoSaved"></span></h3>
+        <textarea class="memo" id="memoBox" placeholder="예약 번호, 와이파이 비번, 사고 싶은 것, 기사님 연락처…"></textarea>
+      </div>
+    </div>
+    <div class="section" style="padding-bottom:0">
+      <div class="section-head"><h2>경비 기록</h2><span id="expCount"></span></div>
+    </div>
+    <div style="padding:0 16px">
+      <div class="panel">
+        <div class="totals">
+          <div class="total-box"><small>동(VND) 합계</small><b id="totalVnd">₫0</b></div>
+          <div class="total-box"><small>원화 합계</small><b id="totalKrw">0원</b></div>
+        </div>
+        <div class="exp-form">
+          <input id="expAmount" type="number" inputmode="decimal" placeholder="금액" min="0" step="any">
+          <select id="expCur">
+            <option value="VND">동 VND</option>
+            <option value="KRW">원 KRW</option>
+          </select>
+          <select id="expCat" class="wide">
+            <option value="식비">식비</option>
+            <option value="교통">교통</option>
+            <option value="쇼핑">쇼핑</option>
+            <option value="관광">관광</option>
+            <option value="기타">기타</option>
+          </select>
+          <input id="expMemo" class="wide" placeholder="무엇에 썼는지 (예: 씀모이 가든 점심)">
+          <button class="primary exp-add" id="expAdd">기록 추가</button>
+        </div>
+        <div class="exp-list" id="expList"></div>
+      </div>
+    </div>
+    <p class="hint">기록은 이 기기에만 저장돼요.</p>
+  </section>
+</main>
+
+<nav class="tabbar">
+  <button class="tab on" data-tab="timeline">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3.5" y="5" width="17" height="15.5" rx="3.2"/><path d="M8 3.4v3.2M16 3.4v3.2M3.5 10h17"/>
+    </svg>
+    <span>일정</span>
+  </button>
+  <button class="tab" data-tab="places">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 21s6.4-6.3 6.4-11A6.4 6.4 0 0 0 5.6 10c0 4.7 6.4 11 6.4 11z"/><circle cx="12" cy="9.9" r="2.3"/>
+    </svg>
+    <span>장소</span>
+  </button>
+  <button class="tab" data-tab="recs">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3.4l2.3 4.9 5.3.7-3.9 3.7 1 5.3-4.7-2.6-4.7 2.6 1-5.3L4.4 9l5.3-.7 2.3-4.9z"/>
+    </svg>
+    <span>추천</span>
+  </button>
+  <button class="tab" data-tab="check">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3.6" y="3.6" width="16.8" height="16.8" rx="4.4"/><path d="M8 12.2l2.6 2.6 5.4-5.8"/>
+    </svg>
+    <span>체크</span>
+  </button>
+  <button class="tab" data-tab="money">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="6.4" width="18" height="12.8" rx="3.4"/><path d="M3 10.6h18M16.4 15h1.8"/>
+    </svg>
+    <span>메모</span>
+  </button>
+</nav>
+
+<div class="pinfo" id="pinfo" role="dialog" aria-label="핀 장소 정보" aria-hidden="true"></div>
+<div class="backdrop hidden" id="backdrop"></div>
+<div class="sheet" id="sheet" aria-hidden="true"></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  const STORE_KEY = "nhtrip.v1";
+  const SCHEMA_V = 1;
+  const FX_DEFAULT = 5.17;   // 100동당 원화 (2026-12-18 한국은행 고시 100VND = 5.17원, 시장가 5.13~5.16)
+  const TRIP_START = new Date(2027, 1, 1); // 2027-02-01 월
+  const TRIP_END   = new Date(2027, 1, 5); // 2027-02-05 금
+
+  const DAYS = [
+    {id:"d1", n:1, date:"02.01", wd:"월", tagline:"깜란 공항 → 알마 리조트 · 첫날은 리조트에서"},
+    {id:"d2", n:2, date:"02.02", wd:"화", tagline:"알마 리조트 온전한 하루 · 수영장·워터파크·스파"},
+    {id:"d3", n:3, date:"02.03", wd:"수", tagline:"나트랑 시내 · 포나가르·담시장·씀모이·마사지"},
+    {id:"d4", n:4, date:"02.04", wd:"목", tagline:"아이리조트 머드온천 · 안토이 점심 · 리조트 오후"},
+    {id:"d5", n:5, date:"02.05", wd:"금", tagline:"마지막 아침 · 깜란 공항 · 귀국"}
+  ];
+
+  const TYPES = {food:"식당", stay:"숙소", spot:"명소", shop:"쇼핑", spa:"스파", move:"이동"};
+
+  /* ── 좌표 (Google Maps 기준 · 2026-12 확인) ── */
+  const COORDS = {
+    "Alma Resort Cam Ranh": [12.0722507, 109.1943263],
+    "The Anam Cam Ranh": [12.1006224, 109.1921175],
+    "Mövenpick Resort Cam Ranh": [12.0455132, 109.2081712],
+    "Radisson Blu Resort Cam Ranh": [12.0472302, 109.2066252],
+    "Selectum Noa Resort Cam Ranh": [12.0864644, 109.1924853],
+    "Vinpearl Resort & Spa Nha Trang Bay": [12.2257024, 109.2371427],
+    "Cam Ranh International Airport": [11.9980782, 109.2189984],
+
+    "Xóm Mới Garden Nha Trang": [12.2408829, 109.191768],
+    "Ăn Thôi Nha Trang": [12.2416163, 109.1916399],
+    "Ăn Thôi 2": [12.2378215, 109.1902234],
+    "Mộc quán Seafood Nha Trang": [12.2405298, 109.1894761],
+    "JJ 씨푸드": [12.2392428, 109.1934364],
+    "금돼지 비비큐 나트랑점": [12.2378755, 109.1915753],
+    "퍼 홍": [12.2439527, 109.1924189],
+    "Le Spa at Alma Resort": [12.0736609, 109.1967785],
+    "Sen Spa Nha Trang": [12.2683508, 109.1871341],
+    "Su Spa & Massage Nha Trang": [12.2347334, 109.1945802],
+
+    "Tháp Bà Ponagar": [12.2653665, 109.1953678],
+    "Dam Market": [12.2549514, 109.1918164],
+    "Lotte Mart Nha Trang": [12.2516974, 109.1770415],
+    "Lotte Mart Nha Trang Gold Coast": [12.2481451, 109.1948614],
+    "I-Resort Nha Trang": [12.2731916, 109.1757778],
+    "THAP BA MUD BATH": [12.2702162, 109.177783],
+    "VinWonders Nha Trang": [12.2170491, 109.2408716],
+    "Hòn Tằm": [12.1758908, 109.24301],
+    "Cảng Cầu Đá": [12.2062609, 109.2166224],
+    "Vé Cáp Treo Vinpearl Harbour Nha Trang": [12.2032945, 109.2170405],
+    "Long Son Pagoda": [12.2501803, 109.1801753],
+    "Nhà thờ Núi": [12.2467309, 109.1881257],
+    "Bãi biển Nha Trang": [12.2363391, 109.1978532],
+    "Night Market Nha Trang": [12.2397172, 109.1964422],
+    "Bãi Tắm Hòn Chồng": [12.2745826, 109.2024342],
+    "Museum of Oceanography": [12.2073287, 109.2146547],
+    "Nha Trang Center": [12.2480844, 109.1959534],
+    "chợ số 9 năm 2025": [11.9664723, 109.1929255]
+  };
+
+  /* ── 남는 시간 · 주변 추천 ── */
+  const RECS = [
+    // 1일차 · 도착 · 리조트
+    {id:"r1a", day:"d1", title:"바이다이 해변 일몰 산책", place:"Bãi Dài · 알마 리조트 전용 해변", area:"리조트 해변 바로 앞 · 빌라에서 도보 3~5분", walk:"도보 5분", slot:"체크인·수영 뒤 17:15~18:00", time:"17:15", type:"spot",
+      why:"2월 초 나트랑 일몰은 17:45. 해변 데크와 메인 풀 사이를 걸으며 첫날을 마무리해요. 해가 지면 20~22°C로 선선해져 얇은 겉옷이 좋아요.", map:"Alma Resort Cam Ranh", ll:[12.0722507,109.1943263]},
+    {id:"r1b", day:"d1", title:"저녁 · 알마 가든 뷔페", place:"Alma Garden (알마 리조트)", area:"리조트 내 · 로비에서 버기 3~5분", walk:"버기 5분", slot:"저녁 17:30~22:00 (입장 17:30~19:00 / 19:30~21:00)", time:"18:30", type:"food",
+      why:"첫날은 이동 피로가 있으니 리조트 안에서 저녁. 아시아·서양 요리 라이브 스테이션과 한국식 메뉴가 있어 부모님 입맛에도 무난해요.", map:"Alma Resort Cam Ranh", ll:[12.0722507,109.1943263]},
+    {id:"r1c", day:"d1", title:"아메리칸 바 · 알마 라운지", place:"The American Bar · Alma Lounge", area:"리조트 내", walk:"도보 2~5분", slot:"저녁 식사 뒤 20:00~21:00", time:"20:00", type:"spot",
+      why:"아메리칸 바 17:00~24:00, 알마 라운지 07:00~21:30. 식후 칵테일이나 차 한 잔으로 첫날을 마무리해요.", map:"Alma Resort Cam Ranh", ll:[12.0722507,109.1943263]},
+
+    // 2일차 · 리조트 데이
+    {id:"r2a", day:"d2", title:"스플래시 워터파크 (폼파티)", place:"Splash Water Park · Alma Resort", area:"리조트 내 · 메인 풀 옆", walk:"버기 5분", slot:"오전 10:00~11:30 · 화·토 10:45·11:30 폼파티", time:"10:00", type:"spot",
+      why:"투숙객 무료. 슬라이드·유수풀·파도풀·키즈풀이 있어요. 10:00~17:00 운영, 비나 천둥이 치면 닫아요. 워터파크 수건은 대여료가 있어 객실 수건을 챙기세요.", map:"Alma Resort Cam Ranh", ll:[12.0722507,109.1943263]},
+    {id:"r2b", day:"d2", title:"알마 키즈클럽 · 유스클럽", place:"Kids Club · Youth Club", area:"리조트 내", walk:"버기 5분", slot:"오후 14:00~17:00", time:"14:00", type:"spot",
+      why:"키즈클럽 09:00~20:00(10세 미만, 7세 미만은 보호자 동반), 유스클럽은 한 시간 뒤 개장. 쿠키 만들기 같은 프로그램이 있어요.", map:"Alma Resort Cam Ranh", ll:[12.0722507,109.1943263]},
+    {id:"r2c", day:"d2", title:"르 스파 90분 마사지", place:"Le Spa at Alma Resort", area:"리조트 내 스파", walk:"버기 5분", slot:"오후 16:00~17:30 (예약)", time:"16:00", type:"spa",
+      why:"09:00~20:00. 부모님이 먼저 90분 마사지를 받는 동안 나머지는 빌라 프라이빗 풀에서 쉬어요. 전날 프런트에서 예약해 두세요.", map:"Le Spa at Alma Resort", ll:[12.0736609,109.1967785]},
+    {id:"r2d", day:"d2", title:"풀사이드 점심 · 푸드코트", place:"Pool Bar · Beach Bar · Food Court", area:"리조트 내", walk:"도보 3분", slot:"점심 12:00~14:00", time:"12:00", type:"food",
+      why:"푸드코트 11:30~16:00(6개 매장), 풀 바 10:00~17:00, 비치 바 09:00~17:30. 피자·반미·쌀국수 등을 가볍게 먹기 좋아요.", map:"Alma Resort Cam Ranh", ll:[12.0722507,109.1943263]},
+
+    // 3일차 · 나트랑 시내
+    {id:"r3a", day:"d3", title:"롱선 사원 (Long Son Pagoda)", place:"Long Son Pagoda", area:"22 Đ. 23 Tháng 10 · 롯데마트에서 차 3분", walk:"차 3분", slot:"롯데마트 대신 14:30~15:15", time:"14:30", type:"spot",
+      why:"24시간·무료. 언덕 위 흰색 큰 불상과 계단이 있는 사찰이에요. 계단이 많아 편한 신발이 필요해요.", map:"Long Son Pagoda", ll:[12.2501803,109.1801753]},
+    {id:"r3b", day:"d3", title:"나트랑 대성당 (냐토누이)", place:"Nhà thờ Núi", area:"01 Thái Nguyên · 시내 중심", walk:"차 3분", slot:"아침 여유 있으면 08:15~08:45", time:"08:15", type:"spot",
+      why:"월~토 08:00~11:30 / 14:00~16:00(일 05:00~07:00 / 11:30~16:30). 돌계단 위 고딕 성당으로 전망이 좋아요.", map:"Nhà thờ Núi", ll:[12.2467309,109.1881257]},
+    {id:"r3c", day:"d3", title:"냐짱센터 · 쩐푸 해변 산책", place:"Nha Trang Center · Bãi biển Nha Trang", area:"20 Trần Phú · 해변 바로 앞", walk:"차 5분", slot:"저녁 식사 전 15:40~17:40", time:"15:40", type:"shop",
+      why:"냐짱센터 09:00~22:00. 에어컨 쇼핑몰에서 쉬고 해변을 20분쯤 걸어요. 냉방이 강해 얇은 겉옷이 있으면 좋아요.", map:"Nha Trang Center", ll:[12.2480844,109.1959534]},
+    {id:"r3d", day:"d3", title:"나트랑 나이트마켓", place:"Chợ đêm Nha Trang", area:"Trần Phú · 쩐푸 해변 끝", walk:"도보 13분", slot:"저녁 식사 뒤 19:30~20:20", time:"19:30", type:"shop",
+      why:"17:00~23:00. 스톤 아이스크림·기념품·야시장 간식이 있어요. 피곤하면 해변 산책만 하고 리조트로 돌아가세요.", map:"Night Market Nha Trang", ll:[12.2397172,109.1964422]},
+    {id:"r3e", day:"d3", title:"안토이 점심 (씀모이 대신)", place:"Ăn Thôi", area:"03 Ngô Đức Kế · 시내 중심", walk:"차 8분", slot:"씀모이가 웨이팅이면 11:45~13:00", time:"11:45", type:"food",
+      why:"10:30~21:30. 반쎄오·짜조·분짜·곱창쌀국수를 내는 베트남 가정식. 2호점(64C Nguyễn Thị Minh Khai)도 있어요.", map:"Ăn Thôi Nha Trang", ll:[12.2416163,109.1916399]},
+
+    // 4일차 · 머드온천 · 안토이
+    {id:"r4a", day:"d4", title:"혼땀섬 반나절 (머드온천 대신)", place:"Hòn Tằm", area:"나트랑 남쪽 7km · 깜란에서 차 40분 + 보트 7~10분", walk:"차 40분 + 보트", slot:"하루 코스로 08:30~14:30", time:"08:30", type:"spot",
+      why:"2026 요금표 기준 해변+보트 430,000동, 머드 패키지 540,000동~, 뷔페 포함 740,000동. 보트 08·09·10·12·14시, 귀환 10:30·12:30·14:30·16:30. 30분 전 도착. 깜란에서 픽업은 별도 차량이에요.", map:"Hòn Tằm", ll:[12.1758908,109.24301]},
+    {id:"r4b", day:"d4", title:"빈원더스 나트랑 하루 코스", place:"VinWonders Nha Trang", area:"혼째섬 · 케이블카 역에서 케이블카 10분", walk:"차 45분 + 케이블카", slot:"하루 코스로 09:30~19:00", time:"09:30", type:"spot",
+      why:"09:00~20:00. 성인 1,050,000동(100~140cm·60세 이상 800,000동, 16시 이후 700,000동)에 왕복 케이블카 포함. 워터파크·수족관·야간 분수쇼까지 있어 하루가 꽉 차요.", map:"VinWonders Nha Trang", ll:[12.2170491,109.2408716]},
+    {id:"r4c", day:"d4", title:"탑바 머드온천 (아이리조트 대신)", place:"Tháp Bà Mud Bath", area:"438 Ngô Đến · 포나가르 뒤쪽 차 5~10분", walk:"차 10분", slot:"오전 10:00~12:00", time:"10:00", type:"spot",
+      why:"07:30~17:00. 시내 북쪽에 있어 아이리조트보다 가까워요. 아이리조트 4~10인 머드탕이 성인 1인 350,000동이니 시간과 가격을 비교해 보세요.", map:"THAP BA MUD BATH", ll:[12.2702162,109.177783]},
+    {id:"r4d", day:"d4", title:"JJ 씨푸드 (목식당 대안)", place:"JJ Seafood", area:"20 Nguyễn Thiện Thuật · 쩐푸 중심", walk:"차 4분", slot:"목식당 웨이팅이면 18:00~19:30", time:"18:00", type:"food",
+      why:"10:00~23:30. 쩐푸 지역 해산물 식당으로 4.7점(7,893리뷰). 목식당이 만석이면 여기로.", map:"JJ 씨푸드", ll:[12.2392428,109.1934364]},
+    {id:"r4e", day:"d4", title:"금돼지 비비큐 (한식 BBQ)", place:"Kumdaegi BBQ Nha Trang", area:"71 Nguyễn Thị Minh Khai · 시내 중심", walk:"차 8분", slot:"한식이 땡기면 저녁 18:00~19:30", time:"18:00", type:"food",
+      why:"10:00~24:00. 발효 삼겹살 구이로 유명한 한식당. 고기 1인분 220,000~690,000동.", map:"금돼지 비비큐 나트랑점", ll:[12.2378755,109.1915753]},
+    {id:"r4f", day:"d4", title:"퍼 홍 (현지 쌀국수)", place:"Phở Hồng", area:"40 Đ. Lê Thánh Tôn · 시내 중심", walk:"차 6분", slot:"가벼운 점심 12:00~13:00", time:"12:00", type:"food",
+      why:"06:00~22:30. 뚝배기 쌀국수(퍼 토) 80,000동, 일반 쌀국수 55,000~60,000동. 부모님과 가벼운 현지 한 끼로 좋아요.", map:"퍼 홍", ll:[12.2439527,109.1924189]},
+
+    // 5일차 · 마지막 아침 · 귀국
+    {id:"r5a", day:"d5", title:"마지막 아침 수영 · 해변 한 바퀴", place:"Alma Resort Cam Ranh", area:"메인 풀 · 전용 해변", walk:"버기 5분", slot:"조식 뒤 09:00~10:30", time:"09:00", type:"spot",
+      why:"체크아웃 12:00. 짐을 대부분 싸 두고 수영복만 챙겨 나가면 돼요. 수건은 직원에게 받으세요.", map:"Alma Resort Cam Ranh", ll:[12.0722507,109.1943263]},
+    {id:"r5b", day:"d5", title:"알마 라운지 커피 · 기념품", place:"Alma Lounge", area:"리조트 로비", walk:"도보 2분", slot:"체크아웃 전 10:30~11:15", time:"10:30", type:"shop",
+      why:"07:00~21:30. 체크아웃 전 커피 한 잔과 기념품 쇼핑. 리조트 마트에서 커피·건과일도 살 수 있어요.", map:"Alma Resort Cam Ranh", ll:[12.0722507,109.1943263]},
+    {id:"r5c", day:"d5", title:"캄란 시장 들르기 (시간 남으면)", place:"Chợ Cam Ranh", area:"90 Nguyễn Văn Trỗi, Bắc Cam Ranh · 공항까지 차 12분", walk:"차 15분", slot:"공항 가는 길 10:30~11:10", time:"10:30", type:"shop",
+      why:"현지 시장. 공항 가는 길에 들러 과일·건과일을 현지 가격으로 살 수 있어요. 시간이 빡빡하면 생략하세요.", map:"chợ số 9 năm 2025", ll:[11.9664723,109.1929255]}
+  ];
+
+  function coordsOf(it){
+    if (!it) return null;
+    if (Array.isArray(it.ll) && it.ll.length === 2 && isFinite(it.ll[0]) && isFinite(it.ll[1])) return it.ll;
+    if (it.map && COORDS[it.map]) return COORDS[it.map];
+    if (it.place && COORDS[it.place]) return COORDS[it.place];
+    return null;
+  }
+
+  const DEFAULT_ITEMS = [
+    // ── 1일차 (2.1 월) · 깜란 공항 → 알마 리조트 ──
+    {day:"d1", time:"11:30", type:"move", k:"d1-arrive", title:"깜란 국제공항 도착 · 입국", place:"Sân bay Quốc tế Cam Ranh (T2 국제선)", note:"항공편 시간에 맞춰 조정 · 입국심사·수하물 찾기 · 2027.3.14까지 한국인 무비자 45일(여권 유효기간 6개월 이상) · 공항에서 리조트까지 차 12분(9.8km)", map:"Cam Ranh International Airport"},
+    {day:"d1", time:"12:20", type:"move", k:"d1-transfer", title:"공항 → 알마 리조트 (전용차 7인승)", place:"Alma Resort Cam Ranh", note:"차 12분 · 9.8km · 그랩 7인승 120,000~250,000동 / 리조트 픽업 또는 프라이빗 차량 예약 권장 · 5명+캐리어 5개는 7인승 MPV가 딱 · 입국장 밖에서 기사 이름 확인", map:"Alma Resort Cam Ranh"},
+    {day:"d1", time:"12:40", type:"stay", k:"d1-drop", title:"리조트 도착 · 짐 맡기고 점심", place:"Alma Resort Cam Ranh", note:"체크인 14:00 · 프런트에 짐 맡기기 · 알마 가든 점심 뷔페 12:00~15:00 또는 푸드코트 11:30~16:00(6개 매장)", map:"Alma Resort Cam Ranh"},
+    {day:"d1", time:"14:00", type:"stay", k:"d1-checkin", title:"체크인 · 3베드룸 풀빌라", place:"Alma Resort Cam Ranh", note:"3베드룸 프라이빗 풀빌라(214㎡·최대 6명) 또는 3베드룸 스위트(165㎡) · 전용 풀 · 리조트 안은 버기로 이동 · 조식 포함 예약 확인 · +84 258 3991 666", map:"Alma Resort Cam Ranh"},
+    {day:"d1", time:"15:00", type:"spot", title:"메인 풀 · 바이다이 해변", place:"알마 리조트 수영장 12개 · 전용 해변", note:"수영장 12개가 해변 쪽으로 계단식 · 메인 풀 안에 물속 바 · 2월 초 낮 26~28°C · 수건은 수영장 직원에게 · 자외선 차단제는 방에서부터", map:"Alma Resort Cam Ranh"},
+    {day:"d1", time:"17:15", type:"spot", title:"일몰 산책 · 해변", place:"Bãi Dài (Long Beach) · 알마 전용 해변", note:"2/1 일몰 17:45 · 해변 데크 산책 · 해 지면 20~22°C로 선선해 얇은 겉옷 챙기기", map:"Alma Resort Cam Ranh"},
+    {day:"d1", time:"18:30", type:"food", title:"저녁 · 알마 가든 뷔페", place:"Alma Garden (알마 리조트)", note:"17:30~22:00(입장 17:30~19:00 / 19:30~21:00) · 아시아·서양 요리 라이브 스테이션 · 한국식 메뉴도 있어 부모님 입맛에 무난", map:"Alma Resort Cam Ranh"},
+    {day:"d1", time:"20:00", type:"spot", title:"리조트 마트 장보기 · 빌라 휴식", place:"Alma Resort Cam Ranh", note:"생수·과일·맥주·간식은 리조트 내 매점/마트나 3일차 시내 롯데마트에서 · 리조트 밖 음식 배달은 지정 장소에서만 수령 가능", map:"Alma Resort Cam Ranh"},
+
+    // ── 2일차 (2.2 화) · 알마 리조트 온전한 하루 ──
+    {day:"d2", time:"07:30", type:"food", title:"조식 뷔페 · 알마 가든", place:"Alma Garden (알마 리조트)", note:"06:30~10:30 · 한국식 메뉴(떡볶이·제육)와 쌀국수·오믈렛 코너 · 빵·과일 종류 많음", map:"Alma Resort Cam Ranh"},
+    {day:"d2", time:"09:00", type:"spot", title:"12개 수영장 · 메인 풀", place:"알마 리조트", note:"해변 쪽으로 이어지는 계단식 수영장 · 메인 풀 물속 바 · 9시쯤 자리 여유 있음 · 수영복·수건 챙기기", map:"Alma Resort Cam Ranh"},
+    {day:"d2", time:"10:00", type:"spot", k:"d2-waterpark", title:"스플래시 워터파크 (화요일 폼파티)", place:"Splash Water Park · Alma Resort", note:"10:00~17:00 · 투숙객 무료 · 슬라이드·유수풀·파도풀·키즈풀 · 화·토 10:45·11:30 폼파티 · 워터파크 수건은 대여료가 있어 객실 수건 챙기기 · 비·천둥치면 닫아요", map:"Alma Resort Cam Ranh"},
+    {day:"d2", time:"12:00", type:"food", title:"점심 · 풀사이드 바 / 푸드코트", place:"Pool Bar · Beach Bar · Food Court", note:"푸드코트 11:30~16:00(6개 매장) · 풀 바 10:00~17:00 · 비치 바 09:00~17:30 · 피자·반미·쌀국수 등", map:"Alma Resort Cam Ranh"},
+    {day:"d2", time:"14:00", type:"stay", title:"빌라 프라이빗 풀 · 낮잠 휴식", place:"Alma Resort Cam Ranh", note:"가장 더운 시간대는 빌라에서 쉬기 · 2월 초 자외선 강해 선크림 필수 · 아이는 프라이빗 풀에서 놀기", map:"Alma Resort Cam Ranh"},
+    {day:"d2", time:"16:00", type:"spa", k:"d2-spa", title:"르 스파 at Alma · 90분 마사지", place:"Le Spa at Alma Resort", note:"09:00~20:00 · 리조트 내 스파 · 예약 권장(전날 프런트에서) · 부모님 먼저 90분, 나머지는 빌라 프라이빗 풀에서", map:"Le Spa at Alma Resort"},
+    {day:"d2", time:"17:30", type:"spot", title:"해변 일몰 산책", place:"알마 전용 해변", note:"2/2 일몰 17:46 무렵 · 메인 풀 앞 해변 데크 · 사진 찍기 좋은 시간", map:"Alma Resort Cam Ranh"},
+    {day:"d2", time:"18:30", type:"food", title:"저녁 · 리조트 레스토랑", place:"Atlantis · La Casa · Asiana", note:"아틀란티스(해변 해산물) 17:30~21:00 · 라 카사(화덕 이탈리안) 17:30~21:30 · 아시아나 17:30~21:30(2026.12.21 재개) · 아메리칸 바 17:00~24:00", map:"Alma Resort Cam Ranh"},
+    {day:"d2", time:"20:00", type:"stay", title:"빌라 휴식 · 내일 시내 짐 챙기기", place:"Alma Resort Cam Ranh", note:"내일 08:30 출발 · 선크림·모자·편한 신발·현금(동) 챙기기 · 그랩 7인승/전용차 예약 확인", map:"Alma Resort Cam Ranh"},
+
+    // ── 3일차 (2.3 수) · 나트랑 시내 ──
+    {day:"d3", time:"08:30", type:"move", k:"d3-depart", title:"알마 → 나트랑 시내 (전용차 / 그랩 7인승)", place:"Alma Resort Cam Ranh", note:"차 40~46분 · 28~32km · 5명이면 그랩 7인승 1대(최대 5명) 또는 8시간 전용차 7인승 1,400,000동 안팎(깜란 픽업은 추가 견적) · 21:30 이후 리조트 복귀는 그랩이 잘 안 잡혀 왕복 대기 포함 대절 권장", map:"Alma Resort Cam Ranh"},
+    {day:"d3", time:"09:15", type:"spot", k:"d3-ponagar", title:"포나가르 참탑 (Tháp Bà Ponagar)", place:"탑 뽀 나가 · 61 Hai Tháng Tư", note:"06:00~18:00 · 입장 30,000동 · 45~60분 · 36개 돌계단이라 편한 신발 · 어깨·무릎 가리기(노출 옷은 입구에서 아오자이 무료 대여) · 매표소 현금 권장", map:"Tháp Bà Ponagar"},
+    {day:"d3", time:"10:30", type:"shop", k:"d3-dam", title:"담시장 (Chợ Đầm)", place:"Dam Market · Đ. Phan Bội Châu", note:"05:00~18:30 · 차 6분(2.2km) · 40분 · 커피·건과일·기념품 · 흥정 필수 · 시장 안이 더워 오래 머물지 않기", map:"Dam Market"},
+    {day:"d3", time:"11:45", type:"food", k:"d3-lunch", title:"점심 · 씀모이 가든 (Xóm Mới Garden)", place:"144 Đ. Võ Trứ, Nha Trang", note:"07:00~22:30(현지 안내 06:30~·금 22:00) · 차 8분 · 1,500㎡ 정원 복합 식당(브랜드 6개) · 한국어 메뉴·직원 · 반쎄오 해산물·분짜 스페셜·미꽝 · +84 777 651 004", map:"Xóm Mới Garden Nha Trang"},
+    {day:"d3", time:"13:00", type:"shop", k:"d3-lotte", title:"롯데마트 냐짱점 (선물·과자·커피)", place:"Lotte Mart Nha Trang · 58 Đ. 23 Tháng 10", note:"07:30~22:00 · 차 7분(2.2km) · 50분 쇼핑 · 커피·캐슈넛·과자·생수·맥주 · 카드 결제 OK · 1층 식품관부터", map:"Lotte Mart Nha Trang"},
+    {day:"d3", time:"14:15", type:"spa", k:"d3-spa", title:"센 스파 · 60분 마사지", place:"Sen Spa · 241 Ngô Đến", note:"08:30~20:30 · 롯데마트에서 차 5분 · 4.9점(5,055리뷰) · 예약 권장 · 부모님은 발 마사지, 원하면 전신 아로마 · +84 908 258 121", map:"Sen Spa Nha Trang"},
+    {day:"d3", time:"15:40", type:"shop", k:"d3-center", title:"냐짱센터 · 쩐푸 해변 산책", place:"Nha Trang Center · 20 Trần Phú", note:"냐짱센터 09:00~22:00 · 에어컨 쇼핑몰·카페에서 30분 휴식 · 해변 산책 20분 · 냉방이 강해 얇은 겉옷 있으면 좋아요", map:"Nha Trang Center"},
+    {day:"d3", time:"18:00", type:"food", k:"d3-dinner", title:"저녁 · 나트랑 목 해산물 식당 (Mộc Quán)", place:"74-76 Đ. Hồng Bàng, Tân Lập", note:"10:30~22:30 · 차 5분 · 수조에서 고르는 해산물 · 마늘버터 새우(100g 69,000동·최소 300g)·버터갈릭/치즈 랍스터·파기름 가리비 · 랍스터는 시세라 주문 전 중량·가격 확인 · 2층 에어컨석 · +84 934 981 180", map:"Mộc quán Seafood Nha Trang"},
+    {day:"d3", time:"19:30", type:"shop", k:"d3-night", title:"나트랑 나이트마켓 (선택)", place:"Night Market Nha Trang · Trần Phú", note:"17:00~23:00 · 도보 13분(1km) · 스톤 아이스크림·기념품·야시장 간식 · 피곤하면 해변 산책만 하고 바로 복귀", map:"Night Market Nha Trang"},
+    {day:"d3", time:"20:30", type:"move", k:"d3-back", title:"리조트 복귀", place:"Alma Resort Cam Ranh", note:"차 38~40분 · 28km · 21:10쯤 도착 · 그랩이 안 잡히면 미리 기사와 왕복 약속해 두기", map:"Alma Resort Cam Ranh"},
+    {day:"d3", time:"21:10", type:"stay", title:"숙소 복귀 · 휴식", place:"Alma Resort Cam Ranh", note:"", map:"Alma Resort Cam Ranh"},
+
+    // ── 4일차 (2.4 목) · 아이리조트 머드온천 · 안토이 ──
+    {day:"d4", time:"08:00", type:"food", title:"조식 · 알마 가든", place:"Alma Garden (알마 리조트)", note:"06:30~10:30 · 9:20 리조트 출발 전에 여유 있게", map:"Alma Resort Cam Ranh"},
+    {day:"d4", time:"09:30", type:"move", k:"d4-depart", title:"알마 → 아이리조트 (차 55분 · 35km)", place:"I-Resort Nha Trang", note:"그랩 7인승 또는 전용차 · 10:30 입장 목표 · 수영복(어두운 색)·수건은 리조트에서 챙겨도 되고 현장 무료 제공", map:"Alma Resort Cam Ranh"},
+    {day:"d4", time:"10:30", type:"spot", k:"d4-iresort", title:"아이리조트 머드온천 (I-Resort)", place:"I-Resort Hot Mineral Springs · 19 Xuân Ngọc", note:"08:00~17:30(매표 16:30 마감) · 4~10인 탕 성인 350,000동(머드 20분)·어린이 200,000동(1m~1.5m) · 머드+허브 콤보 4~10인 성인 450,000동 · 온천 기본권 200,000동(머드 X) · 수영복·수건·락커·생수 무료 · 어두운 색 수영복 권장 · 외부 음식 반입 금지 · +84 258 3830 141", map:"I-Resort Nha Trang"},
+    {day:"d4", time:"13:10", type:"food", k:"d4-lunch", title:"점심 · 안토이 (Ăn Thôi)", place:"03 Ngô Đức Kế, Nha Trang", note:"10:30~21:30 · 차 22분(7.7km) · 반쎄오·짜조·넴느엉·분짜·곱창쌀국수 · 부모님 입맛에 무난한 베트남 가정식 · 웨이팅 있으면 안토이 2호점(64C Nguyễn Thị Minh Khai, 10:30~21:30) · +84 932 521 351", map:"Ăn Thôi Nha Trang"},
+    {day:"d4", time:"14:20", type:"move", k:"d4-back", title:"안토이 → 알마 리조트 (차 40분 · 28km)", place:"Alma Resort Cam Ranh", note:"15:00쯤 도착 · 차에서 낮잠 타기 좋아요", map:"Alma Resort Cam Ranh"},
+    {day:"d4", time:"15:00", type:"stay", title:"리조트 오후 · 프라이빗 풀·낮잠", place:"Alma Resort Cam Ranh", note:"해변·수영장 17:30까지 · 더우면 빌라에서 휴식 · 머드 한 뒤 피부 당김 있으면 보습", map:"Alma Resort Cam Ranh"},
+    {day:"d4", time:"17:30", type:"spot", title:"일몰 산책", place:"알마 전용 해변", note:"2/4 일몰 17:47 무렵", map:"Alma Resort Cam Ranh"},
+    {day:"d4", time:"18:30", type:"food", title:"저녁 · 리조트 (자유)", place:"Alma Resort Cam Ranh", note:"라 카사·아틀란티스·알마 가든 중 선택 · 풀사이드 피자·반미도 가능", map:"Alma Resort Cam Ranh"},
+    {day:"d4", time:"20:00", type:"stay", title:"짐 정리 · 마지막 밤", place:"Alma Resort Cam Ranh", note:"내일 체크아웃 12:00 · 항공편 시간 확인해 공항 출발 시각 조정 · 11:30 늦은 체크아웃은 18:00 전 50% 요금(객실 여유 시)", map:"Alma Resort Cam Ranh"},
+
+    // ── 5일차 (2.5 금) · 마지막 아침 · 귀국 ──
+    {day:"d5", time:"07:30", type:"food", title:"조식 · 알마 가든", place:"Alma Garden (알마 리조트)", note:"06:30~10:30 · 체크아웃 12:00 · 짐은 대부분 여기까지 싸 두기", map:"Alma Resort Cam Ranh"},
+    {day:"d5", time:"09:00", type:"spot", title:"마지막 수영 · 해변 한 바퀴", place:"알마 메인 풀 · 전용 해변", note:"09:00~10:30 · 수영복·수건만 챙겨 나가기 · 체크아웃 후에도 라운지 이용 가능", map:"Alma Resort Cam Ranh"},
+    {day:"d5", time:"10:45", type:"stay", title:"체크아웃 준비 · 짐 정리", place:"Alma Resort Cam Ranh", note:"체크아웃 12:00 · 샤워 후 갈아입기 · 여권·현금·충전기 확인", map:"Alma Resort Cam Ranh"},
+    {day:"d5", time:"11:15", type:"move", k:"d5-airport", title:"알마 → 깜란 국제공항 (차 12분)", place:"Cam Ranh International Airport", note:"차 12분 · 9.8km · 항공편 출발 2시간 30분 전 공항 도착 기준으로 시각 조정 · 프라이빗 차량 7인승 예약 권장(공항까지 120,000~250,000동)", map:"Cam Ranh International Airport"},
+    {day:"d5", time:"11:30", type:"move", title:"깜란 국제공항 도착 · 귀국", place:"Sân bay Quốc tế Cam Ranh (T2 국제선)", note:"수하물·면세점 · 항공편 시간에 맞춰 조정", map:"Cam Ranh International Airport"}
+  ];
+
+  const PLACES = [
+    {g:"stay", ko:"알마 리조트 깜란 (기본 숙소 · 3베드룸 풀빌라)", ja:"Alma Resort Cam Ranh", area:"깜란 바이다이 해변 · 공항 차 12분(9.8km) · 시내 40분(28km)", note:"2/1~2/5 4박 · 3베드룸 프라이빗 풀빌라(214㎡·최대 6명) 또는 3베드룸 스위트(165㎡) · 수영장 12개·스플래시 워터파크(10:00~17:00)·키즈클럽(09:00~20:00) · 조식 알마 가든 06:30~10:30 · 체크인 14:00 / 체크아웃 12:00 · +84 258 3991 666", map:"Alma Resort Cam Ranh"},
+    {g:"stay", ko:"더 아남 깜란 (후보)", ja:"The Anam Cam Ranh", area:"깜란 · 공항 차 15분 · 시내 35분", note:"4.7점(3,787) · 인도차이나풍 클래식 리조트·잔디 정원·조용한 풀 3곳 · 부모님 모시기 좋은 분위기 · 1베드룸 풀빌라는 성인 전용이라 성인 5명은 2~3베드룸 빌라나 객실 2개 조합 · +84 258 3989 499", map:"The Anam Cam Ranh"},
+    {g:"stay", ko:"뫼벤픽 리조트 깜란 (후보)", ja:"Mövenpick Resort Cam Ranh", area:"깜란 · 공항 차 약 8분 · 시내 40분", note:"4.8점(16,094) · 풀빌라 118채(1~3베드룸) · 워터 슬라이드·키즈클럽·로프파크 · 16세 미만 2명 숙박·조식 무료(같은 객실) · 3베드룸 풀빌라 있음 · +84 1800 577745", map:"Mövenpick Resort Cam Ranh"},
+    {g:"stay", ko:"래디슨 블루 리조트 깜란 (후보)", ja:"Radisson Blu Resort Cam Ranh", area:"깜란 · 공항 10분 이내", note:"4.8점(7,831) · 모던한 객실·인피니티 풀·워터파크 · 1·2베드룸·프레지덴셜 풀빌라(풀빌라에 이그제큐티브 라운지 포함) · 가성비 후보 · +84 258 3993 666", map:"Radisson Blu Resort Cam Ranh"},
+    {g:"stay", ko:"셀렉툼 노아 리조트 깜란 (후보)", ja:"Selectum Noa Resort Cam Ranh", area:"깜란 · 공항 차 약 12분", note:"4.5점(4,547) · 올인클루시브 성격의 가족 리조트 · +84 258 3863 888", map:"Selectum Noa Resort Cam Ranh"},
+    {g:"stay", ko:"빈펄 리조트 & 스파 냐짱 베이 (후보 · 혼째섬)", ja:"Vinpearl Resort & Spa Nha Trang Bay", area:"혼째섬 · 시내에서 케이블카·보트 10분", note:"4.9점(54,911) · 빈원더스와 같은 섬 · 케이블카로 이동 · 2~4베드룸 비치프런트 빌라 · 시내 접근은 불편하지만 섬 안에서 다 해결 · +84 258 3598 999", map:"Vinpearl Resort & Spa Nha Trang Bay"},
+
+    {g:"eat", ko:"씀모이 가든 (베트남 가정식)", ja:"Xóm Mới Garden", area:"144 Đ. Võ Trứ, Nha Trang · 시내 중심에서 차 5분", note:"07:00~22:30(현지 안내 06:30~·금 22:00) · 정원 복합 식당(브랜드 6개·1,500㎡) · 한국어 메뉴·직원 · 반쎄오 해산물·분짜 스페셜·미꽝 해산물 · 4.7점(16,383) · 3일차 점심 · +84 777 651 004", map:"Xóm Mới Garden Nha Trang"},
+    {g:"eat", ko:"안토이 (베트남 가정식)", ja:"Ăn Thôi", area:"03 Ngô Đức Kế, Nha Trang · 롯데마트에서 차 7분", note:"10:30~21:30 · 반쎄오·짜조·넴느엉·분짜·곱창쌀국수 · 4.8점(12,131) · 웨이팅 잦음 · 2호점 64C Nguyễn Thị Minh Khai(10:30~21:30) · 4일차 점심 · +84 932 521 351", map:"Ăn Thôi Nha Trang"},
+    {g:"eat", ko:"나트랑 목 해산물 식당 (해산물)", ja:"Mộc Quán Seafood", area:"74-76 Đ. Hồng Bàng, Tân Lập · 쩐푸 해변 도보 10분", note:"10:30~22:30 · 수조에서 고르는 해산물 · 마늘버터 새우(100g 69,000동·최소 300g)·버터갈릭/치즈 랍스터·파기름 가리비 · 랍스터는 시세라 주문 전 중량·가격 확인 · 2층 에어컨석 · 3일차 저녁 · +84 934 981 180", map:"Mộc quán Seafood Nha Trang"},
+    {g:"eat", ko:"르 스파 at 알마 (리조트 마사지)", ja:"Le Spa at Alma Resort", area:"알마 리조트 안 · 로비에서 버기", note:"09:00~20:00 · 리조트 스파 · 90분 마사지 예약 권장 · 2일차 16:00", map:"Le Spa at Alma Resort"},
+    {g:"eat", ko:"센 스파 (시내 마사지)", ja:"Sen Spa", area:"241 Ngô Đến, Tây Nha Trang · 포나가르·롯데마트에서 차 5분", note:"08:30~20:30 · 4.9점(5,055) · 60~90분 아로마·전신·발 마사지 · 예약 권장 · 3일차 14:15 · +84 908 258 121", map:"Sen Spa Nha Trang"},
+    {g:"eat", ko:"JJ 씨푸드 (해산물)", ja:"JJ Seafood", area:"20 Nguyễn Thiện Thuật · 쩐푸 중심", note:"10:00~23:30 · 4.7점(7,893) · 목식당 대안 해산물 · +84 258 6283 599", map:"JJ 씨푸드"},
+    {g:"eat", ko:"금돼지 비비큐 나트랑점 (한식 BBQ)", ja:"Kumdaegi BBQ", area:"71 Nguyễn Thị Minh Khai, Nha Trang", note:"10:00~24:00 · 한국식 BBQ · 발효 삼겹살 구이 · 고기 1인분 220,000~690,000동 · +84 334 379 242", map:"금돼지 비비큐 나트랑점"},
+    {g:"eat", ko:"퍼 홍 (현지 쌀국수)", ja:"Phở Hồng", area:"40 Đ. Lê Thánh Tôn · 쩐푸", note:"06:00~22:30 · 뚝배기 쌀국수(퍼 토) 80,000동~ · 현지 노포 · 4.1점(3,388) · +84 258 3512 724", map:"퍼 홍"},
+    {g:"eat", ko:"수 스파 & 마사지 (마사지 대안)", ja:"Su Spa & Massage Nha Trang", area:"229 Nguyễn Thiện Thuật · 쩐푸 중심", note:"09:00~22:30 · 마사지 대안 · +84 258 3523 242", map:"Su Spa & Massage Nha Trang"},
+
+    {g:"shop", ko:"롯데마트 냐짱점 (선물·과자·커피)", ja:"Lotte Mart Nha Trang", area:"58 Đ. 23 Tháng 10, Tây Nha Trang · 시내 서쪽", note:"07:30~22:00 · 선물·과자·커피·생수·맥주 · 카드 OK · 3일차 13:00", map:"Lotte Mart Nha Trang"},
+    {g:"shop", ko:"담시장", ja:"Chợ Đầm", area:"Đ. Phan Bội Châu · 시내 중심", note:"05:00~18:30 · 커피·건과일·기념품 · 흥정 · 오전에 가기 · 3일차 10:30", map:"Dam Market"},
+    {g:"shop", ko:"나트랑 나이트마켓", ja:"Chợ đêm Nha Trang", area:"Trần Phú · 쩐푸 해변 끝", note:"17:00~23:00 · 스톤 아이스크림·기념품·야시장 간식 · 3일차 저녁 (선택)", map:"Night Market Nha Trang"},
+    {g:"shop", ko:"냐짱센터", ja:"Nha Trang Center", area:"20 Trần Phú · 쩐푸 해변", note:"09:00~22:00 · 에어컨 쇼핑몰·카페·마트 · 3일차 오후 휴식", map:"Nha Trang Center"},
+    {g:"shop", ko:"롯데마트 냐짱 골드코스트", ja:"Lotte Mart Gold Coast", area:"01 Trần Hưng Đạo · 냐짱센터 옆", note:"08:30~22:00 · 3~4층 · 롯데마트 냐짱점 대안 쇼핑", map:"Lotte Mart Nha Trang Gold Coast"},
+
+    {g:"see", ko:"포나가르 참탑", ja:"Tháp Bà Ponagar", area:"61 Hai Tháng Tư, Bắc Nha Trang · 시내 북쪽 까이강 하구", note:"06:00~18:00 · 입장 30,000동 · 45~60분 · 36개 계단 · 어깨·무릎 가리기 · 3일차 09:15", map:"Tháp Bà Ponagar"},
+    {g:"see", ko:"아이리조트 머드온천", ja:"I-Resort Hot Mineral Springs", area:"Tổ 19 Xuân Ngọc, Tây Nha Trang · 시내 차 15분", note:"08:00~17:30(매표 16:30) · 머드탕 4~10인 성인 350,000동·어린이 200,000동(1m~1.5m) · 머드+허브 450,000동 · 온천 기본권 200,000동 · 수영복·수건·락커 무료 · 4일차 10:30 · +84 258 3830 141", map:"I-Resort Nha Trang"},
+    {g:"see", ko:"빈원더스 나트랑", ja:"VinWonders Nha Trang", area:"Đảo Hòn Tre · 케이블카 역에서 케이블카 10분", note:"09:00~20:00 · 성인 1,050,000동(100~140cm·60세 이상 800,000동, 16시 이후 700,000동) · 케이블카 왕복 포함 · 케이블카 역 08:30~21:45", map:"VinWonders Nha Trang"},
+    {g:"see", ko:"혼땀섬", ja:"Hòn Tằm", area:"나트랑 남쪽 7km · 깜란에서 차 40분 + 보트 7~10분", note:"2026 요금표: 해변+보트 430,000동 / 머드 패키지 540,000동~ / 뷔페 포함 740,000동 · 보트 08·09·10·12·14시, 귀환 10:30·12:30·14:30·16:30 · 30분 전 도착", map:"Hòn Tằm"},
+    {g:"see", ko:"롱선 사원", ja:"Long Son Pagoda", area:"22 Đ. 23 Tháng 10 · 시내 서쪽", note:"24시간 · 무료 · 흰색 큰 불상 · 계단 많아 편한 신발", map:"Long Son Pagoda"},
+    {g:"see", ko:"나트랑 대성당 (냐토누이)", ja:"Nhà thờ Núi", area:"01 Thái Nguyên · 시내 중심", note:"월~토 08:00~11:30 / 14:00~16:00 · 일 05:00~07:00 / 11:30~16:30 · 돌계단 위 성당", map:"Nhà thờ Núi"},
+    {g:"see", ko:"쩐푸 해변", ja:"Bãi biển Nha Trang", area:"Trần Phú · 시내 해변 6km", note:"24시간 · 해변 산책 · 3일차 오후", map:"Bãi biển Nha Trang"},
+    {g:"see", ko:"혼총 해변", ja:"Bãi Tắm Hòn Chồng", area:"Phạm Văn Đồng · 시내 북쪽 4km", note:"바위 언덕 해변 · 사진 명소 · 포나가르에서 차 5분", map:"Bãi Tắm Hòn Chồng"},
+    {g:"see", ko:"해양박물관", ja:"Museum of Oceanography", area:"1 Cầu Đá · 시내 남쪽 6km", note:"06:00~18:00 · 해양 생물 표본 · 아이 동반에 좋음", map:"Museum of Oceanography"},
+    {g:"see", ko:"탑바 머드온천", ja:"Tháp Bà Mud Bath", area:"438 Ngô Đến · 포나가르 뒤쪽 차 5~10분", note:"07:30~17:00 · 시내 북쪽 머드온천 · 아이리조트 대안", map:"THAP BA MUD BATH"},
+    {g:"see", ko:"깜란 국제공항", ja:"Sân bay Quốc tế Cam Ranh", area:"Nguyễn Tất Thành, Bắc Cam Ranh · 리조트 차 12분", note:"국제선 T2 · 1일차 도착 / 5일차 출국 · 리조트까지 9.8km", map:"Cam Ranh International Airport"}
+  ];
+
+  /* ── 영업시간·정기휴무 (Google Maps 2026-12-18 확인 · wk: 일~토, null=휴무) ── */
+  const HOURS = {
+    "Tháp Bà Ponagar": {txt:"06:00–18:00", hol:"연중무휴 · 입장 30,000동 · 어깨·무릎 가리기",
+      wk:{0:["06:00","18:00"],1:["06:00","18:00"],2:["06:00","18:00"],3:["06:00","18:00"],4:["06:00","18:00"],5:["06:00","18:00"],6:["06:00","18:00"]}},
+    "Dam Market": {txt:"05:00–18:30", hol:"연중무휴 · 매장별 상이", vary:true,
+      wk:{0:["05:00","18:30"],1:["05:00","18:30"],2:["05:00","18:30"],3:["05:00","18:30"],4:["05:00","18:30"],5:["05:00","18:30"],6:["05:00","18:30"]}},
+    "Xóm Mới Garden Nha Trang": {txt:"07:00–22:30 (현지 안내 06:30~)", hol:"연중무휴 · 한국어 메뉴·직원",
+      wk:{0:["07:00","22:30"],1:["07:00","22:30"],2:["07:00","22:30"],3:["07:00","22:30"],4:["07:00","22:30"],5:["07:00","22:30"],6:["07:00","22:30"]}},
+    "Ăn Thôi Nha Trang": {txt:"10:30–21:30", hol:"연중무휴 · 웨이팅 잦음",
+      wk:{0:["10:30","21:30"],1:["10:30","21:30"],2:["10:30","21:30"],3:["10:30","21:30"],4:["10:30","21:30"],5:["10:30","21:30"],6:["10:30","21:30"]}},
+    "Mộc quán Seafood Nha Trang": {txt:"10:30–22:30", hol:"연중무휴 · 수조 해산물 · 랍스터 시세",
+      wk:{0:["10:30","22:30"],1:["10:30","22:30"],2:["10:30","22:30"],3:["10:30","22:30"],4:["10:30","22:30"],5:["10:30","22:30"],6:["10:30","22:30"]}},
+    "Lotte Mart Nha Trang": {txt:"07:30–22:00", hol:"연중무휴 · 카드 결제 OK",
+      wk:{0:["07:30","22:00"],1:["07:30","22:00"],2:["07:30","22:00"],3:["07:30","22:00"],4:["07:30","22:00"],5:["07:30","22:00"],6:["07:30","22:00"]}},
+    "Lotte Mart Nha Trang Gold Coast": {txt:"08:30–22:00", hol:"연중무휴",
+      wk:{0:["08:30","22:00"],1:["08:30","22:00"],2:["08:30","22:00"],3:["08:30","22:00"],4:["08:30","22:00"],5:["08:30","22:00"],6:["08:30","22:00"]}},
+    "I-Resort Nha Trang": {txt:"08:00–17:30 (매표 16:30 마감)", hol:"연중무휴 · 머드 4~10인 성인 350,000동",
+      wk:{0:["08:00","17:30"],1:["08:00","17:30"],2:["08:00","17:30"],3:["08:00","17:30"],4:["08:00","17:30"],5:["08:00","17:30"],6:["08:00","17:30"]}},
+    "THAP BA MUD BATH": {txt:"07:30–17:00", hol:"연중무휴",
+      wk:{0:["07:30","17:00"],1:["07:30","17:00"],2:["07:30","17:00"],3:["07:30","17:00"],4:["07:30","17:00"],5:["07:30","17:00"],6:["07:30","17:00"]}},
+    "VinWonders Nha Trang": {txt:"09:00–20:00", hol:"연중무휴 · 성인 1,050,000동(케이블카 포함)",
+      wk:{0:["09:00","20:00"],1:["09:00","20:00"],2:["09:00","20:00"],3:["09:00","20:00"],4:["09:00","20:00"],5:["09:00","20:00"],6:["09:00","20:00"]}},
+    "Hòn Tằm": {txt:"보트 08:00·09:00·10:00·12:00·14:00 / 귀환 10:30·12:30·14:30·16:30", hol:"패키지 430,000동~ (2026 요금표)"},
+    "Long Son Pagoda": {txt:"24시간 개방", hol:"연중무휴 · 무료",
+      wk:{0:["00:00","24:00"],1:["00:00","24:00"],2:["00:00","24:00"],3:["00:00","24:00"],4:["00:00","24:00"],5:["00:00","24:00"],6:["00:00","24:00"]}},
+    "Nhà thờ Núi": {txt:"월~토 08:00–11:30 · 14:00–16:00", hol:"일 05:00–07:00 · 11:30–16:30",
+      wk:{0:["05:00","07:00","11:30","16:30"],1:["08:00","11:30","14:00","16:00"],2:["08:00","11:30","14:00","16:00"],3:["08:00","11:30","14:00","16:00"],4:["08:00","11:30","14:00","16:00"],5:["08:00","11:30","14:00","16:00"],6:["08:00","11:30","14:00","16:00"]}},
+    "Night Market Nha Trang": {txt:"17:00–23:00", hol:"연중무휴",
+      wk:{0:["17:00","23:00"],1:["17:00","23:00"],2:["17:00","23:00"],3:["17:00","23:00"],4:["17:00","23:00"],5:["17:00","23:00"],6:["17:00","23:00"]}},
+    "Nha Trang Center": {txt:"09:00–22:00", hol:"연중무휴",
+      wk:{0:["09:00","22:00"],1:["09:00","22:00"],2:["09:00","22:00"],3:["09:00","22:00"],4:["09:00","22:00"],5:["09:00","22:00"],6:["09:00","22:00"]}},
+    "Bãi biển Nha Trang": {txt:"상시 개방", hol:"",
+      wk:{0:["00:00","24:00"],1:["00:00","24:00"],2:["00:00","24:00"],3:["00:00","24:00"],4:["00:00","24:00"],5:["00:00","24:00"],6:["00:00","24:00"]}},
+    "Sen Spa Nha Trang": {txt:"08:30–20:30", hol:"연중무휴 · 예약 권장",
+      wk:{0:["08:30","20:30"],1:["08:30","20:30"],2:["08:30","20:30"],3:["08:30","20:30"],4:["08:30","20:30"],5:["08:30","20:30"],6:["08:30","20:30"]}},
+    "Su Spa & Massage Nha Trang": {txt:"09:00–22:30", hol:"연중무휴",
+      wk:{0:["09:00","22:30"],1:["09:00","22:30"],2:["09:00","22:30"],3:["09:00","22:30"],4:["09:00","22:30"],5:["09:00","22:30"],6:["09:00","22:30"]}},
+    "Le Spa at Alma Resort": {txt:"09:00–20:00", hol:"리조트 내 · 예약 권장",
+      wk:{0:["09:00","20:00"],1:["09:00","20:00"],2:["09:00","20:00"],3:["09:00","20:00"],4:["09:00","20:00"],5:["09:00","20:00"],6:["09:00","20:00"]}},
+    "JJ 씨푸드": {txt:"10:00–23:30", hol:"연중무휴",
+      wk:{0:["10:00","23:30"],1:["10:00","23:30"],2:["10:00","23:30"],3:["10:00","23:30"],4:["10:00","23:30"],5:["10:00","23:30"],6:["10:00","23:30"]}},
+    "금돼지 비비큐 나트랑점": {txt:"10:00–24:00", hol:"연중무휴 · 한국식 BBQ",
+      wk:{0:["10:00","24:00"],1:["10:00","24:00"],2:["10:00","24:00"],3:["10:00","24:00"],4:["10:00","24:00"],5:["10:00","24:00"],6:["10:00","24:00"]}},
+    "퍼 홍": {txt:"06:00–22:30", hol:"연중무휴",
+      wk:{0:["06:00","22:30"],1:["06:00","22:30"],2:["06:00","22:30"],3:["06:00","22:30"],4:["06:00","22:30"],5:["06:00","22:30"],6:["06:00","22:30"]}},
+    "Museum of Oceanography": {txt:"06:00–18:00", hol:"연중무휴",
+      wk:{0:["06:00","18:00"],1:["06:00","18:00"],2:["06:00","18:00"],3:["06:00","18:00"],4:["06:00","18:00"],5:["06:00","18:00"],6:["06:00","18:00"]}}
+  };
+
+  const DEFAULT_CHECK = [
+    {group:"depart", text:"여권 (유효기간 6개월 이상) · 한국인 무비자 45일 (2028.3.14까지)"},
+    {group:"depart", text:"항공권 · 알마 리조트 예약 확인서 저장 (3베드룸 풀빌라)"},
+    {group:"depart", text:"공항 픽업 / 전용차 기사 연락처 저장 (7인승)"},
+    {group:"depart", text:"3일차·4일차 시내 전용차 또는 그랩 7인승 견적 잡아두기"},
+    {group:"depart", text:"르 스파(2일차)·센 스파(3일차) 예약 문의"},
+    {group:"depart", text:"트래블카드 VND 충전 · 현금(동) 환전 (입장료·머드온천 현장 결제)"},
+    {group:"depart", text:"그랩(Grab) 앱 설치 · 카드 등록"},
+    {group:"depart", text:"eSIM / 유심 (Viettel·Vinaphone)"},
+    {group:"depart", text:"여행자보험 가입"},
+    {group:"pack", text:"수영복 2벌 (머드온천은 어두운 색) · 래시가드"},
+    {group:"pack", text:"자외선 차단제 SPF50 · 모자 · 선글라스"},
+    {group:"pack", text:"얇은 겉옷 (밤 20~22°C · 실내 에어컨)"},
+    {group:"pack", text:"편한 샌들 + 워킹화 (포나가르 36개 계단)"},
+    {group:"pack", text:"모기 기피제 · 상비약 (지사제·소화제·밴드·해열제)"},
+    {group:"pack", text:"부모님 상비약 (혈압약 등) · 여분 안경"},
+    {group:"pack", text:"보조배터리 · 220V 멀티탭"},
+    {group:"pack", text:"에코백 · 휴대폰 방수팩"}
+  ];
+
+  const GROUPS = {depart:"출발 전", pack:"짐 싸기"};
+  const PLACE_GROUPS = {stay:"숙소 (기본 · 후보)", eat:"식당 · 스파", shop:"쇼핑 · 마트", see:"명소 · 체험"};
+  const PLACE_COLORS = {stay:"#39456A", eat:"#C0462F", shop:"#96601B", see:"#2F6A5A"};
+
+  let state, ui = {tab:"timeline", day:"d1", recDay:"all", mapFocus:null, editing:null};
+
+  /* ── helpers ── */
+  const $ = (s, r) => (r||document).querySelector(s);
+  const uid = () => Math.random().toString(36).slice(2,9) + Date.now().toString(36).slice(-3);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const mapUrl = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+  const fmtNum = n => Number(n).toLocaleString("ko-KR");
+
+  /* ── 영업시간 배지 ── */
+  const toMin = t => {
+    const n = normTime(t);
+    if (n.ok && n.value){ const p = n.value.split(":"); return (+p[0]) * 60 + (+p[1]); }
+    if (/^24:00$/.test(String(t == null ? "" : t).trim())) return 24 * 60;
+    return null;
+  };
+
+  function weekdayOf(dayId){
+    const d = DAYS.find(x => x.id === dayId);
+    return d ? new Date(2027, 1, 1 + d.n - 1).getDay() : null;
+  }
+
+  function hoursOf(it){
+    if (!it) return null;
+    const key = it.map || it.place;
+    return (key && HOURS[key]) || null;
+  }
+
+  // 계획한 날짜·시간 기준으로 영업 중인지 판단
+  function hoursStatus(h, wd, time){
+    if (!h || !h.wk || wd == null) return null;
+    const r = h.wk[wd];
+    if (r === null) return {cls: "no", label: "정기휴무"};
+    const t = toMin(time);
+    if (!r || !r.length || t == null) return null;
+    for (let i = 0; i < r.length; i += 2){
+      const open = toMin(r[i]), close = toMin(r[i + 1]);
+      if (t >= open && t < close){
+        if (close - t <= 45) return {cls: "soon", label: "곧 마감", extra: r[i + 1]};
+        return {cls: "ok", label: "영업 중"};
+      }
+      if (t < open) return i === 0
+        ? {cls: "soon", label: "개점 전", extra: r[0]}
+        : {cls: "soon", label: "브레이크 타임"};
+    }
+    return {cls: "no", label: "영업 종료", extra: r[r.length - 1]};
+  }
+
+  function hoursChips(it){
+    const h = hoursOf(it);
+    if (!h) return "";
+    const st = it && it.day ? hoursStatus(h, weekdayOf(it.day), it.time) : null;
+    return '<div class="hr-line">'
+      + '<span class="hrs hr-txt">' + esc(h.txt) + '</span>'
+      + (st ? '<span class="hrs ' + st.cls + '">' + esc(st.label + (st.extra ? " " + st.extra : "")) + '</span>' : '')
+      + (h.hol ? '<span class="hrs hr-hol">' + esc(h.hol) + '</span>' : '')
+      + '</div>';
+  }
+
+  function hoursChipsPlain(h){
+    if (!h) return "";
+    return '<div class="hr-line">'
+      + '<span class="hrs hr-txt">' + esc(h.txt) + '</span>'
+      + (h.hol ? '<span class="hrs hr-hol">' + esc(h.hol) + '</span>' : '')
+      + '</div>';
+  }
+
+  function save(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e){}
+  }
+
+  function defaults(){
+    return {
+      v:SCHEMA_V,
+      items: DEFAULT_ITEMS.map(it => ({id:uid(), done:false, ...it})),
+      check: DEFAULT_CHECK.map(c => ({id:uid(), done:false, ...c})),
+      checkGroups: [{id:"depart", name:GROUPS.depart}, {id:"pack", name:GROUPS.pack}],
+      expenses: [],
+      memo: "",
+      fxRate: FX_DEFAULT
+    };
+  }
+
+  function load(){
+    let raw = null;
+    try { raw = localStorage.getItem(STORE_KEY); } catch(e){}
+    if (raw){
+      try {
+        const p = JSON.parse(raw);
+        if (p && Array.isArray(p.items) && Array.isArray(p.check)) {
+          const d = defaults();
+          const s = {
+            v: Number(p.v) || 1,
+            items: p.items,
+            check: p.check,
+            checkGroups: Array.isArray(p.checkGroups) && p.checkGroups.length ? p.checkGroups : d.checkGroups,
+            expenses: Array.isArray(p.expenses) ? p.expenses : [],
+            memo: typeof p.memo === "string" ? p.memo : "",
+            fxRate: Number(p.fxRate) > 0 ? Number(p.fxRate) : FX_DEFAULT
+          };
+          let dirty = normalizeTimesV7(s);
+          if (migrate(s)) dirty = true;
+          if (dirty) { try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch(e){} }
+          return s;
+        }
+      } catch(e){}
+    }
+    return defaults();
+  }
+
+  /* ── 시간 입력 — 아이폰 숫자 키패드로 "1300"·"930"만 쳐도 13:00·09:30으로 맞춘다 ── */
+  function normTime(raw){
+    let s = String(raw == null ? "" : raw).trim();
+    if (!s) return {ok:true, value:""};
+    s = s.replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0))
+         .replace(/[：]/g, ":")
+         .replace(/[^0-9:]/g, "");
+    let hh, mm;
+    if (s.indexOf(":") >= 0){
+      const p = s.split(":");
+      if (p.length !== 2 || !/^\d{1,2}$/.test(p[0]) || !/^\d{0,2}$/.test(p[1])) return {ok:false, value:""};
+      hh = p[0]; mm = p[1] === "" ? "00" : p[1];
+    } else {
+      if (!/^\d{1,4}$/.test(s)) return {ok:false, value:""};
+      if (s.length <= 2){ hh = s; mm = "00"; }
+      else if (s.length === 3){ hh = s.slice(0, 1); mm = s.slice(1); }
+      else { hh = s.slice(0, 2); mm = s.slice(2); }
+    }
+    const H = parseInt(hh, 10), M = parseInt(mm, 10);
+    if (!(H >= 0 && H <= 23) || !(M >= 0 && M <= 59)) return {ok:false, value:""};
+    return {ok:true, value: ("0" + H).slice(-2) + ":" + ("0" + M).slice(-2)};
+  }
+
+  function timeText(t){
+    const n = normTime(t);
+    if (n.ok) return n.value;
+    const m = /^(\d{1,2}):(\d{2})/.exec(String(t == null ? "" : t).trim());
+    return m ? ("0" + m[1]).slice(-2) + ":" + m[2] : String(t == null ? "" : t).trim();
+  }
+  const timeOrd = t => {
+    const n = normTime(t);
+    if (n.ok && n.value){ const p = n.value.split(":"); return (+p[0]) * 60 + (+p[1]); }
+    const m = /^(\d{1,2}):(\d{2})/.exec(String(t || "").trim());
+    return m ? (+m[1]) * 60 + (+m[2]) : 99999;
+  };
+
+  /* ── 저장된 시간을 "13:00" 꼴로 정리하고 그날 안을 시각 순으로 늘어놓는다 ── */
+  function normalizeTimesV7(s){
+    let changed = false;
+    (s.items || []).forEach(it => {
+      if (!it || typeof it.time !== "string") return;
+      const n = normTime(it.time);
+      if (n.ok && n.value !== it.time){ it.time = n.value; changed = true; }
+    });
+    const dayIds = ["d1", "d2", "d3", "d4", "d5"];
+    dayIds.forEach(dayId => {
+      const slots = [], rows = [];
+      (s.items || []).forEach((it, i) => {
+        if (it && it.day === dayId){ slots.push(i); rows.push(it); }
+      });
+      if (rows.length < 2) return;
+      const sorted = rows.slice().sort((a, b) => timeOrd(a.time) - timeOrd(b.time));
+      if (sorted.some((it, k) => it !== rows[k])){
+        slots.forEach((pos, k) => { s.items[pos] = sorted[k]; });
+        changed = true;
+      }
+    });
+    return changed;
+  }
+
+  function migrate(s){
+    const v = Number(s.v) || 1;
+    if (v >= SCHEMA_V) return false;
+    s.v = SCHEMA_V;
+    return true;
+  }
+
+  function toast(msg){
+    const t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => t.classList.remove("show"), 1600);
+  }
+
+  /* ── header: D-day + progress ── */
+  function dayDiffFromToday(target){
+    const now = new Date();
+    const t = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const g = new Date(target.getFullYear(), target.getMonth(), target.getDate());
+    return Math.round((g - t) / 86400000);
+  }
+
+  function renderHeader(){
+    const startIn = dayDiffFromToday(TRIP_START);
+    const endIn = dayDiffFromToday(TRIP_END);
+    const badge = $("#dday");
+    if (startIn > 0){
+      badge.textContent = "D-" + startIn;
+      badge.classList.remove("ongoing");
+      badge.classList.remove("hidden");
+    } else if (startIn === 0){
+      badge.textContent = "D-DAY";
+      badge.classList.add("ongoing");
+      badge.classList.remove("hidden");
+    } else if (endIn >= 0){
+      badge.textContent = "여행 " + (1 - startIn) + "일차";
+      badge.classList.add("ongoing");
+      badge.classList.remove("hidden");
+    } else {
+      badge.classList.add("hidden");
+    }
+
+    const total = state.items.length;
+    const done = state.items.filter(i => i.done).length;
+    const pct = total ? Math.round(done / total * 100) : 0;
+    $("#progressFill").style.width = pct + "%";
+    $("#progressText").textContent = done + " / " + total + " 완료";
+  }
+
+  /* ── timeline ── */
+  function renderDaybar(){
+    $("#daybar").innerHTML = DAYS.map(d => {
+      const list = state.items.filter(i => i.day === d.id);
+      const allDone = list.length > 0 && list.every(i => i.done);
+      return '<button class="pill ' + (ui.day === d.id ? "on " : "") + (allDone ? "all-done" : "") + '" data-day="' + d.id + '">'
+        + '<b>' + d.n + '일차</b><span>' + d.date + ' (' + d.wd + ')</span></button>';
+    }).join("");
+  }
+
+  function renderTimeline(){
+    const day = DAYS.find(d => d.id === ui.day) || DAYS[0];
+    const list = state.items.filter(i => i.day === day.id);
+    const done = list.filter(i => i.done).length;
+
+    $("#dayhead").innerHTML =
+      '<div class="row"><h2>2.' + day.date.split(".")[1] + ' <em>' + day.wd + '요일 · ' + day.n + '일차</em></h2>'
+      + '<span class="count">' + done + ' / ' + list.length + '</span></div>'
+      + '<p class="tagline">' + esc(day.tagline) + '</p>';
+
+    if (!list.length){
+      $("#timelineList").innerHTML = '<p class="empty">아직 일정이 없어요. 아래 버튼으로 추가해 보세요.</p>';
+    } else {
+      $("#timelineList").innerHTML = list.map(it => {
+        const mapQ = it.map || it.place || it.title;
+        return '<article class="item ' + (it.done ? "done" : "") + '" data-id="' + it.id + '">'
+          + '<button class="check" data-act="toggle" data-id="' + it.id + '" aria-label="완료 표시">'
+            + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.6l4.2 4.2L19 6.8"/></svg>'
+          + '</button>'
+          + '<div class="body">'
+            + '<div class="meta">'
+              + (it.time ? '<span class="time">' + esc(timeText(it.time)) + '</span>' : '')
+              + '<span class="tag ' + esc(it.type || "spot") + '">' + (TYPES[it.type] || "일정") + '</span>'
+            + '</div>'
+            + '<h3 class="title">' + esc(it.title) + '</h3>'
+            + (it.place ? '<p class="place">' + esc(it.place) + '</p>' : '')
+            + (it.note ? '<p class="note">' + esc(it.note) + '</p>' : '')
+            + hoursChips(it)
+            + (mapQ ? '<a class="mapbtn" href="' + mapUrl(mapQ) + '" target="_blank" rel="noopener noreferrer">'
+                + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s6.4-6.3 6.4-11A6.4 6.4 0 0 0 5.6 10c0 4.7 6.4 11 6.4 11z"/><circle cx="12" cy="9.9" r="2"/></svg>'
+                + '지도</a>' : '')
+          + '</div>'
+          + '<button class="more" data-act="edit" data-id="' + it.id + '" aria-label="수정">⋯</button>'
+        + '</article>';
+      }).join("");
+    }
+    renderDaybar();
+    renderHeader();
+    renderMap(day);
+  }
+
+  /* ── day route map ── */
+  let mapObj = null, mapLayer = null;
+
+  function currentDay(){
+    return DAYS.find(d => d.id === ui.day) || DAYS[0];
+  }
+
+  function haversine(a, b){
+    const R = 6371, dLat = (b[0]-a[0]) * Math.PI/180, dLng = (b[1]-a[1]) * Math.PI/180;
+    const s = Math.sin(dLat/2)**2 + Math.cos(a[0]*Math.PI/180) * Math.cos(b[0]*Math.PI/180) * Math.sin(dLng/2)**2;
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(s)));
+  }
+
+  // 같은 좌표에 있는 일정은 하나의 스톱으로 묶음
+  function stopsOfDay(dayId){
+    const stopList = [], index = {};
+    state.items.filter(i => i.day === dayId).forEach(it => {
+      const ll = coordsOf(it);
+      if (!ll) return;
+      const k = ll[0].toFixed(4) + "," + ll[1].toFixed(4);
+      if (index[k]) { index[k].items.push(it); return; }
+      const s = {ll: ll, items: [it]};
+      index[k] = s; stopList.push(s);
+    });
+    return stopList;
+  }
+
+  // 하루 동선을 도시 단위로 나눠서 볼 수 있게 한다 (오사카↔교토처럼 멀리 떨어진 구간)
+  const CITY_POINTS = [
+    {name: "깜란", ll: [12.0723, 109.1943]},
+    {name: "나트랑 시내", ll: [12.2451, 109.1943]},
+    {name: "혼째섬", ll: [12.2170, 109.2409]}
+  ];
+
+  function cityName(ll){
+    let best = "기타", bd = Infinity;
+    CITY_POINTS.forEach(c => { const d = haversine(ll, c.ll); if (d < bd){ bd = d; best = c.name; } });
+    return best;
+  }
+
+  function clustersOf(stops){
+    if (!stops.length) return [];
+    const groups = [[stops[0]]];
+    for (let i = 1; i < stops.length; i++){
+      if (haversine(stops[i - 1].ll, stops[i].ll) > 12) groups.push([stops[i]]);
+      else groups[groups.length - 1].push(stops[i]);
+    }
+    return groups.map(g => {
+      const lat = g.reduce((a, s) => a + s.ll[0], 0) / g.length;
+      const lng = g.reduce((a, s) => a + s.ll[1], 0) / g.length;
+      return {stops: g, ll: [lat, lng], name: cityName([lat, lng])};
+    });
+  }
+
+  function initMap(){
+    if (mapObj || typeof L === "undefined") return mapObj;
+    const el = document.getElementById("map");
+    if (!el) return null;
+    mapObj = L.map(el, {zoomControl: true, scrollWheelZoom: false, attributionControl: true});
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(mapObj);
+    mapObj.setView([12.16, 109.20], 10);
+    mapObj.on("click", () => closePinInfo());
+    return mapObj;
+  }
+
+  function drawMap(stops){
+    if (typeof L === "undefined") return;
+    const m = initMap();
+    if (!m) return;
+    m.invalidateSize();
+    if (m.getSize().y < 60) return;  // 접히는 중이면 펼친 뒤에 그린다
+    if (mapLayer){ m.removeLayer(mapLayer); mapLayer = null; }
+    mapLayer = L.layerGroup().addTo(m);
+
+    const latlngs = stops.map(s => s.ll);
+    if (latlngs.length > 1){
+      L.polyline(latlngs, {color: "#E05B45", weight: 3, opacity: .85, lineJoin: "round", lineCap: "round"}).addTo(mapLayer);
+    }
+
+    closePinInfo();
+    pinView = stops;
+    const markers = stops.map((s, i) => {
+      const cls = "pin" + (i === 0 ? " a" : (i === stops.length - 1 && stops.length > 1 ? " z" : ""));
+      const icon = L.divIcon({className: "", html: '<div class="' + cls + '">' + (i + 1) + '</div>', iconSize: [26, 26], iconAnchor: [13, 13]});
+      const head = s.items[0];
+      const marker = L.marker(s.ll, {icon: icon, title: head.title, riseOnHover: true, keyboard: false});
+      marker.on("click", () => selectPin(i));
+      marker.addTo(mapLayer);
+      return marker;
+    });
+    pinMarks = markers;
+
+    if (latlngs.length === 1) m.setView(latlngs[0], 15);
+    else m.fitBounds(L.latLngBounds(latlngs), {padding: [26, 26], maxZoom: 16});
+
+    // 확대 애니메이션이 끝난 뒤에 핀 간격을 조정한다
+    drawToken++;
+    const token = drawToken;
+    clearTimeout(spaceTimer);
+    spaceTimer = setTimeout(() => {
+      if (token !== drawToken) return;
+      spacePins(m, stops, markers, latlngs);
+    }, 420);
+  }
+
+  let drawToken = 0, spaceTimer = null, dotLayer = null;
+
+  // 겹치는 핀은 번호 순서대로 바깥으로 밀어내고, 원래 자리에 작은 점을 찍어 위치를 알린다
+  function spacePins(m, stops, markers, latlngs){
+    if (typeof L === "undefined" || !mapLayer) return;
+    if (dotLayer){ m.removeLayer(dotLayer); dotLayer = null; }
+    dotLayer = L.layerGroup().addTo(m);
+
+    const pts = stops.map(s => m.latLngToContainerPoint(s.ll));
+    const off = pts.map(() => [0, 0]);
+    const placed = [];
+    const far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) >= 27;
+    pts.forEach((p, i) => {
+      let pos = [p.x, p.y];
+      if (placed.some(q => !far(q, pos))){
+        let found = null;
+        for (let R = 25; R <= 90 && !found; R += 7){
+          for (let a = 0; a < 16; a++){
+            const ang = (Math.PI / 8) * a + i * 0.37;
+            const cand = [p.x + Math.cos(ang) * R, p.y + Math.sin(ang) * R];
+            if (placed.every(q => far(q, cand))){ found = cand; break; }
+          }
+        }
+        if (found) pos = found;
+      }
+      off[i] = [pos[0] - p.x, pos[1] - p.y];
+      placed.push(pos);
+    });
+
+    off.forEach((o, i) => {
+      const el = markers[i].getElement();
+      if (!el) return;
+      if (Math.abs(o[0]) < 1 && Math.abs(o[1]) < 1){
+        el.style.marginLeft = "-13px"; el.style.marginTop = "-13px";
+        return;
+      }
+      el.style.marginLeft = (o[0] - 13).toFixed(1) + "px";
+      el.style.marginTop = (o[1] - 13).toFixed(1) + "px";
+      L.polyline([latlngs[i], m.containerPointToLatLng([pts[i].x + o[0], pts[i].y + o[1]])],
+        {color: "#E05B45", weight: 1, opacity: .55}).addTo(dotLayer);
+      L.circleMarker(stops[i].ll, {radius: 2.5, color: "#fff", weight: 1, fillColor: "#E05B45", fillOpacity: .9}).addTo(dotLayer);
+    });
+  }
+
+  /* ── 지도 핀 정보 카드 ── */
+  let pinView = [], pinMarks = [], pinIdx = -1;
+
+  const PI_CHEV_L = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg>';
+  const PI_CHEV_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg>';
+  const PI_PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s6.4-6.3 6.4-11A6.4 6.4 0 0 0 5.6 10c0 4.7 6.4 11 6.4 11z"/><circle cx="12" cy="9.9" r="2"/></svg>';
+  const PI_TRANSIT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.4" width="14" height="13.2" rx="3"/><path d="M5 11h14M8.6 20l1.6-3.4M15.4 20l-1.6-3.4"/><circle cx="9" cy="13.6" r=".9"/><circle cx="15" cy="13.6" r=".9"/></svg>';
+
+  // 일정 항목 → 장소 탭 정보(일본어 이름·주소) 찾기
+  function placeInfoOf(it){
+    if (!it) return null;
+    const key = it.map || it.place;
+    if (key){
+      const hit = PLACES.find(p => p.map === key);
+      if (hit) return hit;
+    }
+    if (it.place){
+      const hit2 = PLACES.find(p => p.ja && it.place.indexOf(p.ja) >= 0);
+      if (hit2) return hit2;
+    }
+    return null;
+  }
+
+  function pinCardHtml(stop, i){
+    const day = currentDay();
+    const head = stop.items[0];
+    const info = placeInfoOf(head);
+    const last = pinView.length - 1;
+    const cls = i === 0 ? " a" : (i === last && last > 0 ? " z" : "");
+    const placeTxt = head.place || "";
+    const ja = info && info.ja ? info.ja : "";
+    const jaSame = ja && (placeTxt.indexOf(ja) >= 0 || placeTxt.toLowerCase().indexOf(ja.split(/[\s(（]/)[0].toLowerCase()) === 0);
+    const sub = [placeTxt, (ja && !jaSame ? ja : "")].filter(Boolean).join(" · ");
+    const area = info && info.area ? info.area : "";
+    const q = head.map || head.place || head.title;
+    const gHref = q ? mapUrl(q) : "https://www.google.com/maps/search/?api=1&query=" + stop.ll[0] + "," + stop.ll[1];
+    const more = stop.items.length > 1
+      ? '<ul class="pi-items">' + stop.items.map(it => '<li>'
+          + '<span>' + (it.time ? esc(timeText(it.time)) : "·") + '</span>' + esc(it.title) + '</li>').join("") + '</ul>'
+      : "";
+    // 이전 핀 → 이 핀 대중교통 길찾기 (첫 핀은 숨김)
+    const prev = i > 0 ? pinView[i - 1] : null;
+    const prevTitle = prev ? (prev.items[0].title || prev.items[0].place || "이전 장소") : "";
+    const dirHref = prev
+      ? "https://www.google.com/maps/dir/?api=1&origin=" + prev.ll[0] + "," + prev.ll[1]
+        + "&destination=" + stop.ll[0] + "," + stop.ll[1] + "&travelmode=transit"
+      : "";
+    return '<div class="pi-grab"></div>'
+      + '<div class="pi-head">'
+        + '<span class="pi-num' + cls + '">' + (i + 1) + '</span>'
+        + '<div class="pi-titles"><b>' + esc(head.title) + '</b>'
+          + (sub ? '<small>' + esc(sub) + '</small>' : '')
+          + (area ? '<small class="pi-area">' + esc(area) + '</small>' : '')
+        + '</div>'
+        + '<button class="pi-x" data-pi="close" aria-label="닫기">✕</button>'
+      + '</div>'
+      + '<div class="pi-meta">'
+        + '<span class="tag ' + esc(head.type || "spot") + '">' + (TYPES[head.type] || "일정") + '</span>'
+        + (head.time ? '<span class="pi-time">' + esc(timeText(head.time)) + '</span>' : '')
+        + '<span class="pi-day">' + day.n + '일차 · ' + day.date + ' (' + day.wd + ')</span>'
+      + '</div>'
+      + (head.note ? '<p class="pi-note">' + esc(head.note) + '</p>' : '')
+      + hoursChips(head)
+      + more
+      + (prev ? '<a class="pi-dir" href="' + dirHref + '" target="_blank" rel="noopener noreferrer">'
+          + PI_TRANSIT + '<span>' + esc(prevTitle) + ' → 여기</span><small>대중교통</small></a>' : '')
+      + '<div class="pi-actions">'
+        + '<button class="pi-nav" data-pi="prev" aria-label="이전 장소"' + (i === 0 ? ' disabled' : '') + '>' + PI_CHEV_L + '</button>'
+        + '<a class="pi-map" href="' + gHref + '" target="_blank" rel="noopener noreferrer">' + PI_PIN + '구글맵 열기</a>'
+        + '<button class="pi-see" data-pi="see">일정 보기</button>'
+        + '<button class="pi-nav" data-pi="next" aria-label="다음 장소"' + (i === last ? ' disabled' : '') + '>' + PI_CHEV_R + '</button>'
+      + '</div>';
+  }
+
+  function selectPin(i){
+    if (!pinView.length || i < 0 || i >= pinView.length) return;
+    pinIdx = i;
+    pinMarks.forEach((m, k) => {
+      const wrap = m.getElement && m.getElement();
+      const el = wrap && wrap.querySelector(".pin");
+      if (el) el.classList.toggle("sel", k === i);
+      if (m.setZIndexOffset) m.setZIndexOffset(k === i ? 1200 : 0);
+    });
+    const card = $("#pinfo");
+    card.innerHTML = pinCardHtml(pinView[i], i);
+    card.setAttribute("aria-hidden", "false");
+    card.classList.add("show");
+    requestAnimationFrame(() => panPinIntoView(pinView[i].ll));
+  }
+
+  // 카드에 가리지 않도록 핀을 지도 안쪽으로 부드럽게 이동
+  function panPinIntoView(ll){
+    if (!mapObj) return;
+    const mapEl = document.getElementById("map");
+    if (!mapEl) return;
+    const mr = mapEl.getBoundingClientRect();
+    const card = $("#pinfo");
+    const tabbar = document.querySelector(".tabbar");
+    const tabH = tabbar ? tabbar.getBoundingClientRect().height : 60;
+    const cardTop = window.innerHeight - tabH - card.offsetHeight;
+    const overlap = Math.max(0, mr.bottom - cardTop);
+    const bottomPad = Math.max(30, Math.min(mr.height - 40, overlap + 26));
+    mapObj.panInside(ll, {paddingTopLeft: [28, 28], paddingBottomRight: [28, bottomPad], animate: true, duration: 0.3});
+  }
+
+  function closePinInfo(){
+    const card = $("#pinfo");
+    if (!card || !card.classList.contains("show")) return;
+    card.classList.remove("show");
+    card.setAttribute("aria-hidden", "true");
+    pinIdx = -1;
+    pinMarks.forEach(m => {
+      const wrap = m.getElement && m.getElement();
+      const el = wrap && wrap.querySelector(".pin");
+      if (el) el.classList.remove("sel");
+      if (m.setZIndexOffset) m.setZIndexOffset(0);
+    });
+  }
+
+  function focusListItem(id){
+    const el = document.querySelector('#timelineList .item[data-id="' + id + '"]');
+    if (!el) return;
+    el.scrollIntoView({behavior: "smooth", block: "center"});
+    el.classList.add("flash");
+    clearTimeout(focusListItem._t);
+    focusListItem._t = setTimeout(() => el.classList.remove("flash"), 1700);
+  }
+
+  function renderMap(day){
+    const meta = $("#mapMeta");
+    if (!meta) return;
+    const stops = stopsOfDay(day.id);
+    $("#mapTitle").textContent = day.n + "일차 동선 지도";
+    if (typeof L === "undefined"){
+      meta.textContent = "지도를 불러오지 못했어요 (인터넷 연결 확인)";
+      $("#mapBox").style.display = "none";
+      $("#mapChips").classList.remove("show");
+      return;
+    }
+    $("#mapBox").style.display = "";
+    if (!stops.length){
+      meta.textContent = "지도에 표시할 장소가 아직 없어요";
+      $("#mapChips").classList.remove("show");
+      return;
+    }
+
+    const clusters = clustersOf(stops);
+    let focus = ui.mapFocus;
+    if (clusters.length < 2) focus = "all";
+    else if (focus === "all") { /* 그대로 */ }
+    else if (!(focus >= 1 && focus <= clusters.length)){
+      // 기본은 가장 많은 장소가 모인 동네
+      let big = 0;
+      clusters.forEach((c, i) => { if (c.stops.length > clusters[big].stops.length) big = i; });
+      focus = big + 1;
+    }
+
+    const view = focus === "all" ? stops : clusters[focus - 1].stops;
+    let dist = 0;
+    for (let i = 1; i < view.length; i++) dist += haversine(view[i - 1].ll, view[i].ll);
+    const distTxt = dist < 1 ? Math.round(dist * 1000) + "m" : dist.toFixed(1) + "km";
+    const head = (clusters.length > 1 && focus !== "all" ? clusters[focus - 1].name + " " : "") + view.length + "곳";
+    meta.textContent = head + " · 직선 약 " + distTxt;
+
+    const chips = $("#mapChips");
+    if (clusters.length > 1){
+      chips.classList.add("show");
+      chips.innerHTML = '<button class="mchip ' + (focus === "all" ? "on" : "") + '" data-mapfocus="all">전체 동선</button>'
+        + clusters.map((c, i) => '<button class="mchip ' + (focus === (i + 1) ? "on" : "") + '" data-mapfocus="' + (i + 1) + '">' + esc(c.name) + ' ' + c.stops.length + '곳</button>').join("");
+    } else {
+      chips.classList.remove("show");
+      chips.innerHTML = "";
+    }
+    if ($("#mapcard").classList.contains("open")) drawMap(view);
+  }
+
+  function setMapOpen(open){
+    const card = $("#mapcard");
+    card.classList.toggle("open", open);
+    $("#mapChev").textContent = open ? "접기" : "펼치기";
+    $("#mapToggle").setAttribute("aria-expanded", open ? "true" : "false");
+    if (open){
+      setTimeout(() => { renderMap(currentDay()); }, 300);
+    } else {
+      closePinInfo();
+    }
+  }
+
+  /* ── 남는 시간 · 주변 추천 ── */
+  function isRecAdded(recId){
+    return state.items.some(i => i.recId === recId);
+  }
+
+  function renderRecs(){
+    const filter = ui.recDay || "all";
+    const chips = [{id: "all", label: "전체"}].concat(DAYS.map(d => ({id: d.id, label: d.n + "일차"})));
+    $("#recbar").innerHTML = chips.map(c =>
+      '<button class="chip ' + (filter === c.id ? "on" : "") + '" data-recday="' + c.id + '">' + c.label + '</button>').join("");
+
+    const days = DAYS.filter(d => filter === "all" || d.id === filter);
+    const shown = RECS.filter(r => days.some(d => d.id === r.day));
+    $("#recCount").textContent = shown.length + "개 코스";
+
+    const pinSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s6.4-6.3 6.4-11A6.4 6.4 0 0 0 5.6 10c0 4.7 6.4 11 6.4 11z"/><circle cx="12" cy="9.9" r="2"/></svg>';
+
+    $("#recsWrap").innerHTML = days.map(d => {
+      const list = RECS.filter(r => r.day === d.id);
+      if (!list.length) return "";
+      return '<div class="recgroup-head"><h2>' + d.n + '일차 <em>' + d.date + ' (' + d.wd + ')</em></h2><span>' + esc(d.tagline) + '</span></div>'
+        + list.map((r, idx) => {
+            const added = isRecAdded(r.id);
+            return '<article class="reccard">'
+              + '<div class="rc-top"><span class="rc-num">' + (idx + 1) + '</span><div style="flex:1;min-width:0">'
+                + '<h3>' + esc(r.title) + '</h3>'
+                + '<p class="rc-area">' + esc(r.area) + '</p>'
+              + '</div></div>'
+              + '<div class="rc-meta">'
+                + '<span class="rc-tag slot">' + esc(r.slot) + '</span>'
+                + '<span class="rc-tag">' + esc(r.walk) + '</span>'
+              + '</div>'
+              + '<p class="rc-why">' + esc(r.why) + '</p>'
+              + '<div class="rc-actions">'
+                + '<a class="rc-map" href="' + mapUrl(r.map) + '" target="_blank" rel="noopener noreferrer">' + pinSvg + '지도</a>'
+                + '<button class="rc-add ' + (added ? "added" : "") + '" data-act="recAdd" data-rec="' + r.id + '"' + (added ? " disabled" : "") + '>'
+                  + (added ? "✓ " + d.n + "일차 추가됨" : "+ " + d.n + "일차 일정에 추가")
+                + '</button>'
+              + '</div></article>';
+          }).join("");
+    }).join("") || '<p class="empty" style="padding:20px 0">추천이 없어요.</p>';
+  }
+
+  function addRecToDay(recId){
+    const r = RECS.find(x => x.id === recId);
+    if (!r || isRecAdded(recId)) return;
+    const day = DAYS.find(d => d.id === r.day) || DAYS[0];
+    const item = {
+      id: uid(), day: r.day, done: false, recId: r.id,
+      time: r.time || "", type: r.type || "spot",
+      title: r.title, place: r.place, note: r.why, map: r.map, ll: r.ll.slice()
+    };
+    const toMin = t => { const m = /^(\d{1,2}):(\d{2})/.exec(t || ""); return m ? (+m[1]) * 60 + (+m[2]) : 99999; };
+    const target = toMin(item.time);
+    let insertAt = -1;
+    state.items.forEach((it, idx) => {
+      if (insertAt >= 0 || it.day !== r.day) return;
+      if (toMin(it.time) > target) insertAt = idx;
+    });
+    if (insertAt < 0){
+      let last = -1;
+      state.items.forEach((it, idx) => { if (it.day === r.day) last = idx; });
+      insertAt = last >= 0 ? last + 1 : state.items.length;
+    }
+    state.items.splice(insertAt, 0, item);
+    save();
+    toast(day.n + "일차 일정에 추가했어요");
+    renderRecs();
+    renderTimeline();
+  }
+
+  /* ── places ── */
+  function renderPlaces(){
+    const order = ["stay", "eat", "shop", "see"];
+    $("#placesWrap").innerHTML = order.map(g => {
+      const list = PLACES.filter(p => p.g === g);
+      return '<div class="section">'
+        + '<div class="section-head"><h2>' + PLACE_GROUPS[g] + '</h2><span>' + list.length + '곳</span></div>'
+        + list.map(p =>
+            '<a class="pcard" href="' + mapUrl(p.map || p.ko) + '" target="_blank" rel="noopener noreferrer">'
+            + '<div class="top"><span class="dot" style="background:' + PLACE_COLORS[g] + '"></span><div style="flex:1;min-width:0">'
+              + '<h3>' + esc(p.ko) + '</h3>'
+              + '<p class="ja">' + esc(p.ja) + '</p>'
+              + '<p class="area">' + esc(p.area) + '</p>'
+            + '</div>'
+            + '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#B4AEA5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-top:2px"><path d="M9 6l6 6-6 6"/></svg>'
+            + '</div>'
+            + (p.note ? '<p class="pnote">' + esc(p.note) + '</p>' : '')
+            + hoursChipsPlain(HOURS[p.map])
+            + '</a>'
+          ).join("")
+        + '</div>';
+    }).join("");
+  }
+
+  /* ── checklist ── */
+  function renderCheck(){
+    const groups = state.checkGroups;
+    const total = state.check.length;
+    const done = state.check.filter(c => c.done).length;
+    $("#checkCount").textContent = done + " / " + total;
+
+    $("#checkWrap").innerHTML = groups.map(g => {
+      const list = state.check.filter(c => c.group === g.id);
+      return '<div class="cl-group">'
+        + '<h3>' + esc(g.name) + '</h3>'
+        + list.map(c =>
+            '<div class="cl-item ' + (c.done ? "done" : "") + '">'
+            + '<button class="check" data-act="ctoggle" data-id="' + c.id + '" aria-label="체크">'
+              + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.6l4.2 4.2L19 6.8"/></svg>'
+            + '</button>'
+            + '<span class="cl-text">' + esc(c.text) + '</span>'
+            + '<button class="del" data-act="cdel" data-id="' + c.id + '" aria-label="삭제">×</button>'
+            + '</div>'
+          ).join("")
+        + '<div class="cl-add"><input type="text" data-add="' + g.id + '" placeholder="' + esc(g.name) + ' 항목 추가" maxlength="60"><button data-act="cadd" data-group="' + g.id + '">+</button></div>'
+        + '</div>';
+    }).join("");
+  }
+
+  /* ── expenses + memo ── */
+  function renderMoney(){
+    const exp = state.expenses;
+    const sumJ = exp.filter(e => e.cur === "VND").reduce((a,b) => a + Number(b.amount || 0), 0);
+    const sumK = exp.filter(e => e.cur === "KRW").reduce((a,b) => a + Number(b.amount || 0), 0);
+    $("#totalVnd").textContent = "₫" + fmtNum(Math.round(sumJ));
+    $("#totalKrw").textContent = fmtNum(Math.round(sumK)) + "원";
+    $("#expCount").textContent = exp.length ? exp.length + "건" : "";
+
+    $("#expList").innerHTML = exp.length ? exp.slice().reverse().map(e =>
+      '<div class="exp-row">'
+      + '<span class="cat">' + esc(e.cat) + '</span>'
+      + '<span class="txt">' + esc(e.memo || e.cat) + '</span>'
+      + '<span class="amt">' + (e.cur === "VND" ? "₫" + fmtNum(Math.round(Number(e.amount)||0)) : fmtNum(Math.round(Number(e.amount)||0)) + "원") + '</span>'
+      + '<button class="del" data-act="edel" data-id="' + e.id + '" aria-label="삭제">×</button>'
+      + '</div>'
+    ).join("") : '<p class="empty">아직 기록이 없어요.</p>';
+
+    if ($("#memoBox").value !== state.memo) $("#memoBox").value = state.memo;
+    fxRender();
+  }
+
+  /* ── 환율 계산기 (VND ↔ KRW · 100동 기준) ── */
+  function fxNow(){
+    const r = Number(state.fxRate);
+    return r > 0 ? r : FX_DEFAULT;
+  }
+
+  const numOf = s => {
+    const n = parseFloat(String(s == null ? "" : s).replace(/[^0-9.]/g, ""));
+    return isFinite(n) ? n : 0;
+  };
+  const comma = n => Number(n).toLocaleString("ko-KR");
+  const rateTxt = r => String(Math.round(r * 100) / 100);
+
+  let fxLast = "vnd", fxTimer = null;
+
+  function fxVndToKrw(){
+    const vnd = numOf($("#fxVnd").value);
+    $("#fxKrw").value = vnd ? comma(Math.round(vnd * fxNow() / 100)) : "";
+  }
+
+  function fxKrwToVnd(){
+    const krw = numOf($("#fxKrw").value);
+    if (!krw){ $("#fxVnd").value = ""; return; }
+    const vnd = krw * 100 / fxNow();
+    $("#fxVnd").value = comma(vnd >= 100 ? Math.round(vnd) : Math.round(vnd * 10) / 10);
+  }
+
+  function fxRender(){
+    const r = fxNow();
+    const label = $("#fxRateLabel");
+    if (label) label.textContent = "100동 = " + rateTxt(r) + "원";
+    const box = $("#fxRate");
+    if (box && document.activeElement !== box) box.value = rateTxt(r);
+    if (fxLast === "krw") fxKrwToVnd(); else fxVndToKrw();
+  }
+
+  /* ── 백업 · 복원 ── */
+  function openBackupSheet(){
+    const json = JSON.stringify(state, null, 1);
+    openSheet(
+      '<h2>백업 · 복원</h2>'
+      + '<p class="sub-h">내보내기 · 지금 데이터</p>'
+      + '<textarea class="bk-area" id="bkOut" readonly>' + esc(json) + '</textarea>'
+      + '<div class="bk-actions"><button data-bk="copy">복사</button><button data-bk="download">파일로 저장</button></div>'
+      + '<p class="sub-h">가져오기 · 백업 JSON</p>'
+      + '<textarea class="bk-area" id="bkIn" placeholder="여기에 백업 JSON을 붙여넣으세요"></textarea>'
+      + '<div class="bk-actions"><button class="pri" data-bk="import">불러오기</button></div>'
+      + '<p class="hint" style="padding:10px 2px 0;text-align:left">불러오면 지금 일정·체크·경비·메모를 전부 덮어써요.</p>'
+    );
+  }
+
+  async function bkCopy(text){
+    try {
+      await navigator.clipboard.writeText(text);
+      toast("복사했어요");
+      return;
+    } catch(e){}
+    const ta = $("#bkOut");
+    if (!ta) return;
+    ta.focus(); ta.select();
+    try { document.execCommand("copy"); toast("복사했어요"); }
+    catch(e){ toast("복사가 안 되면 길게 눌러 복사해 주세요"); }
+  }
+
+  function bkDownload(){
+    const text = $("#bkOut").value;
+    try {
+      const blob = new Blob([text], {type: "application/json"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "nhtrip-" + new Date().toISOString().slice(0, 10) + ".json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      toast("파일로 저장했어요");
+    } catch(e){ toast("저장이 안 돼요. 복사를 써 주세요"); }
+  }
+
+  function bkImport(){
+    const raw = (($("#bkIn") || {}).value || "").trim();
+    if (!raw){ toast("JSON을 붙여넣어 주세요"); return; }
+    let p = null;
+    try { p = JSON.parse(raw); } catch(e){ toast("JSON 형식이 아니에요"); return; }
+    if (!p || !Array.isArray(p.items) || !Array.isArray(p.check)){ toast("백업 파일 형식이 아니에요"); return; }
+    if (!confirm("지금 데이터를 백업 내용으로 덮어쓸까요?")) return;
+    const d = defaults();
+    const fix = x => Object.assign({}, x, {id: x && x.id ? x.id : uid()});
+    state = {
+      v: Number(p.v) || 1,
+      items: p.items.map(fix),
+      check: p.check.map(fix),
+      checkGroups: Array.isArray(p.checkGroups) && p.checkGroups.length ? p.checkGroups : d.checkGroups,
+      expenses: Array.isArray(p.expenses) ? p.expenses.map(fix) : [],
+      memo: typeof p.memo === "string" ? p.memo : "",
+      fxRate: Number(p.fxRate) > 0 ? Number(p.fxRate) : FX_DEFAULT
+    };
+    migrate(state);
+    save();
+    closeSheet();
+    renderAll();
+    renderHeader();
+    toast("백업을 불러왔어요");
+  }
+
+  /* ── sheet ── */
+  function openSheet(html){
+    const s = $("#sheet");
+    s.innerHTML = '<div class="handle"></div>' + html;
+    s.setAttribute("aria-hidden", "false");
+    const b = $("#backdrop");
+    b.classList.remove("hidden");
+    requestAnimationFrame(() => {
+      b.classList.add("show");
+      s.classList.add("show");
+    });
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeSheet(){
+    const s = $("#sheet"), b = $("#backdrop");
+    s.classList.remove("show");
+    b.classList.remove("show");
+    document.body.style.overflow = "";
+    setTimeout(() => { b.classList.add("hidden"); s.setAttribute("aria-hidden", "true"); }, 240);
+  }
+
+  function openItemSheet(dayId, itemId){
+    closePinInfo();
+    const it = itemId ? state.items.find(i => i.id === itemId) : null;
+    ui.editing = {day: dayId, id: itemId || null};
+    const typeOpts = Object.keys(TYPES).map(k =>
+      '<option value="' + k + '"' + (it && it.type === k ? " selected" : "") + '>' + TYPES[k] + '</option>').join("");
+    openSheet(
+      '<h2>' + (it ? "일정 수정" : "일정 추가") + '</h2>'
+      + '<div class="two">'
+        + '<div class="field"><label>시간</label>'
+          + '<div class="tfield">'
+            + '<input id="fTime" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" placeholder="1300" aria-label="시간 (예: 1300)" value="' + esc(timeText(it ? it.time : "")) + '">'
+            + '<button type="button" class="tpick" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2"/></svg></button>'
+            + '<input id="fTimeNative" type="time" class="tnative" aria-label="시간 고르기" value="' + esc(timeText(it ? it.time : "")) + '">'
+          + '</div>'
+          + '<div class="thint" id="fTimeHint"></div>'
+        + '</div>'
+        + '<div class="field"><label>분류</label><select id="fType">' + typeOpts + '</select></div>'
+      + '</div>'
+      + '<div class="field"><label>제목</label><input id="fTitle" type="text" placeholder="예: 점심 씀모이 가든" value="' + esc(it ? it.title : "") + '"></div>'
+      + '<div class="field"><label>장소 (한국어 · 현지어)</label><input id="fPlace" type="text" placeholder="예: Xóm Mới Garden Nha Trang" value="' + esc(it ? it.place : "") + '"></div>'
+      + '<div class="field"><label>지도 검색어</label><input id="fMap" type="text" placeholder="비우면 장소로 검색" value="' + esc(it ? it.map : "") + '"></div>'
+      + '<div class="field"><label>좌표 (선택 · 동선 지도에 표시)</label><input id="fLL" type="text" placeholder="예: 12.2409, 109.1918" value="' + esc(it && Array.isArray(it.ll) ? it.ll.join(", ") : "") + '"></div>'
+      + '<div class="field"><label>메모</label><textarea id="fNote" placeholder="예약 시간, 가격, 같이 가고 싶은 것…">' + esc(it ? it.note : "") + '</textarea></div>'
+      + '<div class="sheet-actions">'
+        + (it ? '<button class="danger" id="fDelete">삭제</button>' : '')
+        + '<button class="primary grow" id="fSave">' + (it ? "저장" : "추가하기") + '</button>'
+      + '</div>'
+    );
+    wireTimeField();
+    setTimeout(() => { const t = $("#fTitle"); if (t && !it) t.focus(); }, 280);
+  }
+
+  /* 시간 입력 칸 — 숫자만 처도 "13:00"으로 보여 주고, 옆 시계 버튼은 아이폰 시간 피커를 연다.
+     (피커는 칸 위에 엎힌 투명한 <input type="time"> 이라, 아이폰에서 누르면 그대로 휠이 뜬다) */
+  function wireTimeField(){
+    const inp = $("#fTime"), nat = $("#fTimeNative"), hint = $("#fTimeHint");
+    if (!inp || !hint) return;
+    const showHint = () => {
+      const raw = inp.value.trim();
+      const n = normTime(raw);
+      const bad = raw && !n.ok;
+      hint.classList.toggle("bad", !!bad);
+      inp.classList.toggle("bad", !!bad);
+      if (!raw) hint.textContent = "";
+      else if (bad) hint.textContent = "13:00처럼 입력";
+      else hint.textContent = n.value === raw ? "" : "→ " + n.value;
+    };
+    const apply = commit => {
+      const raw = inp.value.trim();
+      const n = normTime(raw);
+      const plain = /^\d{3,4}$/.test(raw);          // 숫자만 친 경우
+      if (n.ok && n.value && (commit || (plain && raw.length === 4))) inp.value = n.value;
+      if (n.ok && n.value && nat) nat.value = n.value;
+      showHint();
+    };
+    inp.addEventListener("input", () => apply(false));
+    inp.addEventListener("focusout", () => apply(true));
+    inp.addEventListener("blur", () => apply(true));
+    if (nat){
+      const fromPicker = () => { if (!nat.value) return; inp.value = timeText(nat.value); showHint(); };
+      nat.addEventListener("change", fromPicker);
+      nat.addEventListener("input", fromPicker);
+    }
+    showHint();
+  }
+
+  // 같은 날 항목을 시각 순으로 다시 늘어놓는다 (시간 없는 항목은 뒤로, 같은 시각은 원래 순서 유지)
+  function sortDayByTime(dayId){
+    const slots = [], rows = [];
+    state.items.forEach((it, i) => { if (it && it.day === dayId){ slots.push(i); rows.push(it); } });
+    if (rows.length < 2) return;
+    const sorted = rows.slice().sort((a, b) => timeOrd(a.time) - timeOrd(b.time));
+    slots.forEach((pos, k) => { state.items[pos] = sorted[k]; });
+  }
+
+  function saveItemSheet(){
+    const e = ui.editing; if (!e) return;
+    const title = ($("#fTitle").value || "").trim();
+    if (!title){ toast("제목을 입력해 주세요"); $("#fTitle").focus(); return; }
+    const tNorm = normTime(($("#fTime") || {}).value || "");
+    if (!tNorm.ok){
+      toast("시간은 1300이나 13:00처럼 입력해 주세요");
+      const f = $("#fTime"); if (f) f.focus();
+      return;
+    }
+    const data = {
+      time: tNorm.value,
+      type: $("#fType").value,
+      title: title,
+      place: ($("#fPlace").value || "").trim(),
+      map: ($("#fMap").value || "").trim(),
+      note: ($("#fNote").value || "").trim()
+    };
+    const llRaw = (($("#fLL") || {}).value || "").trim();
+    let ll = null;
+    if (llRaw){
+      const parts = llRaw.split(/[,\s]+/).map(Number);
+      if (parts.length === 2 && isFinite(parts[0]) && isFinite(parts[1])) ll = parts;
+    }
+    if (e.id){
+      const it = state.items.find(i => i.id === e.id);
+      if (it){
+        Object.assign(it, data);
+        if (ll) it.ll = ll; else delete it.ll;
+      }
+      toast("수정했어요");
+    } else {
+      const item = {id:uid(), day:e.day, done:false, ...data};
+      if (ll) item.ll = ll;
+      state.items.push(item);
+      toast("일정을 추가했어요");
+    }
+    sortDayByTime(e.day);
+    save();
+    closeSheet();
+    renderTimeline();
+  }
+
+  function openSettings(){
+    openSheet(
+      '<h2>설정</h2>'
+      + '<div class="menu-list">'
+      + '<button data-act="backup"><span>백업 · 복원<small>JSON으로 내보내고 다시 불러오기</small></span><span>⇄</span></button>'
+      + '<button data-act="resetItems"><span>기본 일정으로 되돌리기<small>일정과 완료 표시를 처음 상태로</small></span><span>↺</span></button>'
+      + '<button data-act="resetCheck"><span>체크리스트 초기화<small>체크 표시와 추가한 항목을 지움</small></span><span>↺</span></button>'
+      + '<button data-act="clearExp"><span>경비 기록 비우기<small>메모는 그대로 남아요</small></span><span>↺</span></button>'
+      + '<button class="warn" data-act="clearAll"><span>모든 데이터 초기화<small>일정·체크·경비·메모 전부 삭제</small></span><span>⌫</span></button>'
+      + '</div>'
+      + '<p class="hint">아이폰 Safari에서 공유 → ‘홈 화면에 추가’를 누르면 앱처럼 전체 화면으로 열려요.</p>'
+    );
+  }
+
+  /* ── events ── */
+  function setTab(tab){
+    ui.tab = tab;
+    closePinInfo();
+    ["timeline","places","recs","check","money"].forEach(t => {
+      $("#view-" + t).classList.toggle("hidden", t !== tab);
+    });
+    document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+    if (tab === "timeline") renderTimeline();
+    if (tab === "places") renderPlaces();
+    if (tab === "recs") renderRecs();
+    if (tab === "check") renderCheck();
+    if (tab === "money") renderMoney();
+    window.scrollTo({top:0, behavior:"auto"});
+  }
+
+  document.querySelectorAll(".tab").forEach(btn => {
+    btn.addEventListener("click", () => setTab(btn.dataset.tab));
+  });
+
+  $("#daybar").addEventListener("click", ev => {
+    const p = ev.target.closest("[data-day]");
+    if (!p) return;
+    ui.day = p.dataset.day;
+    ui.mapFocus = null;
+    renderTimeline();
+  });
+
+  $("#mapChips").addEventListener("click", ev => {
+    const c = ev.target.closest("[data-mapfocus]");
+    if (!c) return;
+    ui.mapFocus = c.dataset.mapfocus === "all" ? "all" : Number(c.dataset.mapfocus);
+    renderMap(currentDay());
+  });
+
+  // 동선 지도 접기/펼치기
+  $("#mapToggle").addEventListener("click", () => {
+    setMapOpen(!$("#mapcard").classList.contains("open"));
+  });
+
+  // 추천 탭
+  $("#recbar").addEventListener("click", ev => {
+    const c = ev.target.closest("[data-recday]");
+    if (!c) return;
+    ui.recDay = c.dataset.recday;
+    renderRecs();
+  });
+
+  $("#recsWrap").addEventListener("click", ev => {
+    const b = ev.target.closest("[data-act='recAdd']");
+    if (!b) return;
+    addRecToDay(b.dataset.rec);
+  });
+
+  $("#timelineList").addEventListener("click", ev => {
+    const t = ev.target.closest("[data-act]");
+    if (!t) return;
+    if (t.dataset.act === "toggle"){
+      const it = state.items.find(i => i.id === t.dataset.id);
+      if (it){
+        it.done = !it.done;
+        save();
+        renderTimeline();
+      }
+    }
+    if (t.dataset.act === "edit"){
+      ev.preventDefault();
+      openItemSheet(ui.day, t.dataset.id);
+    }
+  });
+
+  // 카드 본문을 눌러도 수정 시트가 열리도록 (지도 버튼은 제외)
+  $("#timelineList").addEventListener("click", ev => {
+    if (ev.target.closest("[data-act]") || ev.target.closest("a")) return;
+    const card = ev.target.closest(".item");
+    if (card) openItemSheet(ui.day, card.dataset.id);
+  });
+
+  $("#addItem").addEventListener("click", () => openItemSheet(ui.day, null));
+
+  $("#sheet").addEventListener("click", ev => {
+    const t = ev.target.closest("[data-act]");
+    if (!t) return;
+    const act = t.dataset.act;
+    if (act === "backup") openBackupSheet();
+    if (act === "resetItems"){
+      if (confirm("기본 일정으로 되돌릴까요? 추가·수정한 일정은 사라져요.")){
+        const fresh = defaults();
+        state.items = fresh.items;
+        save(); closeSheet(); renderTimeline(); toast("기본 일정으로 되돌렸어요");
+      }
+    }
+    if (act === "resetCheck"){
+      if (confirm("체크리스트를 처음 상태로 되돌릴까요?")){
+        const fresh = defaults();
+        state.check = fresh.check;
+        state.checkGroups = fresh.checkGroups;
+        save(); closeSheet(); renderCheck(); toast("체크리스트를 초기화했어요");
+      }
+    }
+    if (act === "clearExp"){
+      if (confirm("경비 기록을 모두 지울까요?")){
+        state.expenses = [];
+        save(); closeSheet(); renderMoney(); toast("경비 기록을 비웠어요");
+      }
+    }
+    if (act === "clearAll"){
+      if (confirm("모든 데이터를 지우고 처음 상태로 돌아갈까요?")){
+        state = defaults();
+        save(); closeSheet(); renderAll(); toast("처음 상태로 돌아갔어요");
+      }
+    }
+  });
+
+  $("#sheet").addEventListener("click", ev => {
+    if (ev.target.id === "fSave") saveItemSheet();
+    if (ev.target.id === "fDelete"){
+      const e = ui.editing;
+      if (!e || !e.id) return;
+      if (confirm("이 일정을 삭제할까요?")){
+        state.items = state.items.filter(i => i.id !== e.id);
+        save(); closeSheet(); renderTimeline(); toast("삭제했어요");
+      }
+    }
+  });
+
+  $("#btnSettings").addEventListener("click", openSettings);
+
+  // 백업 시트 안 버튼
+  $("#sheet").addEventListener("click", ev => {
+    const b = ev.target.closest("[data-bk]");
+    if (!b) return;
+    const act = b.dataset.bk;
+    if (act === "copy") bkCopy($("#bkOut").value);
+    else if (act === "download") bkDownload();
+    else if (act === "import") bkImport();
+  });
+
+  // 환율 계산기
+  $("#fxVnd").addEventListener("input", () => { fxLast = "vnd"; fxVndToKrw(); });
+  $("#fxKrw").addEventListener("input", () => { fxLast = "krw"; fxKrwToVnd(); });
+  $("#fxRate").addEventListener("input", () => {
+    const r = numOf($("#fxRate").value);
+    if (!(r > 0)) return;
+    state.fxRate = r;
+    $("#fxRateLabel").textContent = "100동 = " + rateTxt(r) + "원";
+    if (fxLast === "krw") fxKrwToVnd(); else fxVndToKrw();
+    clearTimeout(fxTimer);
+    fxTimer = setTimeout(save, 400);
+  });
+  $("#fxReset").addEventListener("click", () => {
+    state.fxRate = FX_DEFAULT;
+    save();
+    fxRender();
+    toast("기준 환율로 되돌렸어요");
+  });
+  $("#fxPresets").addEventListener("click", ev => {
+    const b = ev.target.closest("[data-fx]");
+    if (!b) return;
+    fxLast = "vnd";
+    $("#fxVnd").value = comma(Number(b.dataset.fx));
+    fxVndToKrw();
+  });
+
+  $("#backdrop").addEventListener("click", closeSheet);
+  document.addEventListener("keydown", ev => { if (ev.key === "Escape"){ closeSheet(); closePinInfo(); } });
+
+  // 핀 정보 카드 안의 버튼들
+  $("#pinfo").addEventListener("click", ev => {
+    const t = ev.target.closest("[data-pi]");
+    if (!t) return;
+    const act = t.dataset.pi;
+    if (act === "close") closePinInfo();
+    else if (act === "prev") selectPin(pinIdx - 1);
+    else if (act === "next") selectPin(pinIdx + 1);
+    else if (act === "see"){
+      const stop = pinView[pinIdx];
+      closePinInfo();
+      if (stop && stop.items[0]) focusListItem(stop.items[0].id);
+    }
+  });
+
+  // checklist events (delegated)
+  $("#checkWrap").addEventListener("click", ev => {
+    const t = ev.target.closest("[data-act]");
+    if (!t) return;
+    if (t.dataset.act === "ctoggle"){
+      const c = state.check.find(x => x.id === t.dataset.id);
+      if (c){ c.done = !c.done; save(); renderCheck(); }
+    }
+    if (t.dataset.act === "cdel"){
+      state.check = state.check.filter(x => x.id !== t.dataset.id);
+      save(); renderCheck();
+    }
+    if (t.dataset.act === "cadd"){
+      const g = t.dataset.group;
+      const input = $('#checkWrap [data-add="' + g + '"]');
+      const text = (input.value || "").trim();
+      if (!text){ input.focus(); return; }
+      state.check.push({id:uid(), group:g, text:text, done:false});
+      save(); renderCheck();
+      const again = $('#checkWrap [data-add="' + g + '"]');
+      if (again) again.focus();
+    }
+  });
+  $("#checkWrap").addEventListener("keydown", ev => {
+    if (ev.key === "Enter" && ev.target.dataset && ev.target.dataset.add){
+      ev.preventDefault();
+      const g = ev.target.dataset.add;
+      const btn = $('#checkWrap [data-act="cadd"][data-group="' + g + '"]');
+      if (btn) btn.click();
+    }
+  });
+
+  // money
+  $("#expAdd").addEventListener("click", () => {
+    const amount = parseFloat($("#expAmount").value);
+    if (!amount || amount <= 0){ toast("금액을 입력해 주세요"); $("#expAmount").focus(); return; }
+    state.expenses.push({
+      id: uid(),
+      amount: amount,
+      cur: $("#expCur").value,
+      cat: $("#expCat").value,
+      memo: ($("#expMemo").value || "").trim(),
+      ts: Date.now()
+    });
+    save();
+    $("#expAmount").value = "";
+    $("#expMemo").value = "";
+    renderMoney();
+    toast("기록했어요");
+  });
+
+  $("#expList").addEventListener("click", ev => {
+    const t = ev.target.closest("[data-act='edel']");
+    if (!t) return;
+    state.expenses = state.expenses.filter(e => e.id !== t.dataset.id);
+    save(); renderMoney();
+  });
+
+  let memoTimer = null;
+  $("#memoBox").addEventListener("input", () => {
+    state.memo = $("#memoBox").value;
+    $("#memoSaved").textContent = "저장 중…";
+    clearTimeout(memoTimer);
+    memoTimer = setTimeout(() => {
+      save();
+      $("#memoSaved").textContent = "저장됨";
+      setTimeout(() => { $("#memoSaved").textContent = ""; }, 1400);
+    }, 400);
+  });
+
+  function renderAll(){
+    renderTimeline();
+    renderPlaces();
+    renderRecs();
+    renderCheck();
+    renderMoney();
+  }
+
+  /* ── boot ── */
+  state = load();
+  // 오늘 날짜가 여행 기간이면 그 날짜의 일차를 자동 선택
+  (function pickToday(){
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const idx = Math.round((today - TRIP_START) / 86400000);
+    if (idx >= 0 && idx < DAYS.length) ui.day = DAYS[idx].id;
+  })();
+  renderAll();
+  renderHeader();
+  setInterval(renderHeader, 60000);
+})();
+</script>
+</body>
+</html>
